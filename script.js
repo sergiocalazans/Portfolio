@@ -22,7 +22,7 @@ function enviarMsg(event) {
   window.open(url, "_blank");
 }
 
-/// =======================================================
+// =======================================================
 // PROJETOS DO GITHUB E DO ARQUIVO projetos.json
 // =======================================================
 
@@ -34,9 +34,18 @@ const LIMITE_PROJETOS = 6;
 const LIMITE_TECNOLOGIAS = 6;
 
 const categoriasProjetos = {
-  "data-ai": { nome: "Dados e Inteligência Artificial", secaoId: "projetos-dados-ia" },
-  "software-development": { nome: "Desenvolvimento de Software", secaoId: "projetos-desenvolvimento-software" },
-  automation: { nome: "Automação de Processos", secaoId: "projetos-automacao-processos" },
+  "data-ai": {
+    nome: "Dados e Inteligência Artificial",
+    secaoId: "projetos-dados-ia",
+  },
+  "software-development": {
+    nome: "Desenvolvimento de Software",
+    secaoId: "projetos-desenvolvimento-software",
+  },
+  automation: {
+    nome: "Automação de Processos",
+    secaoId: "projetos-automacao-processos",
+  },
   iot: { nome: "Internet das Coisas", secaoId: "projetos-internet-das-coisas" },
 };
 const imagensCategorias = {
@@ -189,34 +198,108 @@ const sinonimosTecnicos = {
   "analise-de-dados": "data-analysis",
   "pyautogui-automation": "pyautogui",
 };
-const topicosInternos = new Set([TOPICO_PORTFOLIO, "destaque", ...Object.keys(categoriasProjetos), ...Object.keys(tiposProjeto), "academic-project", "university-project", "profissional", "dados", "database", "web-development", "internet-of-things", "data-science"]);
-const linguagens = ["python", "javascript", "typescript", "java", "c", "c-plus-plus", "haskell", "prolog", "php", "sql", "micropython", "html", "css"];
-const tecnologiasPrioritarias = ["flask", "mysql", "sqlalchemy", "docker", "swi-prolog", "symbolic-ai", "functional-programming", "apache-spark", "pyspark", "spark-sql", "hadoop", "mapreduce", "streamlit", "pandas", "scikit-learn", "plotly", "numpy", "esp32", "mqtt", "tcp", "udp", "power-automate", "office-scripts", "excel", "pyautogui", "swing", "p5js", "p5-sound"];
+const topicosInternos = new Set([
+  TOPICO_PORTFOLIO,
+  "destaque",
+  ...Object.keys(categoriasProjetos),
+  ...Object.keys(tiposProjeto),
+  "academic-project",
+  "university-project",
+  "profissional",
+  "dados",
+  "database",
+  "web-development",
+  "internet-of-things",
+  "data-science",
+]);
+const linguagens = [
+  "python",
+  "javascript",
+  "typescript",
+  "java",
+  "c",
+  "c-plus-plus",
+  "haskell",
+  "prolog",
+  "php",
+  "sql",
+  "micropython",
+  "html",
+  "css",
+];
+const tecnologiasPrioritarias = [
+  "flask",
+  "mysql",
+  "sqlalchemy",
+  "docker",
+  "swi-prolog",
+  "symbolic-ai",
+  "functional-programming",
+  "apache-spark",
+  "pyspark",
+  "spark-sql",
+  "hadoop",
+  "mapreduce",
+  "streamlit",
+  "pandas",
+  "scikit-learn",
+  "plotly",
+  "numpy",
+  "esp32",
+  "mqtt",
+  "tcp",
+  "udp",
+  "power-automate",
+  "office-scripts",
+  "excel",
+  "pyautogui",
+  "swing",
+  "p5js",
+  "p5-sound",
+];
 
 function normalizarTexto(texto = "") {
-  return String(texto ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return String(texto ?? "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 }
+
 function removerItensDuplicados(itens = []) {
   const vistos = new Set();
-  return itens.filter(item => {
+  return itens.filter((item) => {
     const chave = normalizarTexto(item);
     if (!chave || vistos.has(chave)) return false;
     vistos.add(chave);
     return true;
   });
 }
+
 function normalizarTecnologia(valor) {
   const chave = normalizarTexto(valor).replace(/\s+/g, "-");
   return sinonimosTecnicos[chave] || chave;
 }
+
 function normalizarTecnologias(itens = []) {
-  return removerItensDuplicados(itens.map(normalizarTecnologia)).filter(tag => !topicosInternos.has(tag));
+  return removerItensDuplicados(itens.map(normalizarTecnologia)).filter(
+    (tag) => !topicosInternos.has(tag),
+  );
 }
+
 function selecionarTecnologias(itens) {
-  const principais = linguagens.filter(tag => !["html", "css"].includes(tag));
-  const prioridade = tag => principais.includes(tag) ? principais.indexOf(tag) : tecnologiasPrioritarias.includes(tag) ? 20 + tecnologiasPrioritarias.indexOf(tag) : 100;
-  return normalizarTecnologias(itens).sort((a, b) => prioridade(a) - prioridade(b)).slice(0, LIMITE_TECNOLOGIAS);
+  const principais = linguagens.filter((tag) => !["html", "css"].includes(tag));
+  const prioridade = (tag) =>
+    principais.includes(tag)
+      ? principais.indexOf(tag)
+      : tecnologiasPrioritarias.includes(tag)
+        ? 20 + tecnologiasPrioritarias.indexOf(tag)
+        : 100;
+  return normalizarTecnologias(itens)
+    .sort((a, b) => prioridade(a) - prioridade(b))
+    .slice(0, LIMITE_TECNOLOGIAS);
 }
+
 async function buscarJson(url, opcoes = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
@@ -224,107 +307,179 @@ async function buscarJson(url, opcoes = {}) {
     const resposta = await fetch(url, { ...opcoes, signal: controller.signal });
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
     const dados = await resposta.json();
-    if (!Array.isArray(dados)) throw new Error("A fonte deve retornar uma lista.");
+    if (!Array.isArray(dados))
+      throw new Error("A fonte deve retornar uma lista.");
     return dados;
   } finally {
     clearTimeout(timeout);
   }
 }
+
 async function buscarRepositoriosGitHub() {
   const repositorios = [];
   for (let pagina = 1; ; pagina++) {
-    const lote = await buscarJson(`${URL_REPOSITORIOS_GITHUB}&page=${pagina}`, { headers: { Accept: "application/vnd.github+json" } });
+    const lote = await buscarJson(`${URL_REPOSITORIOS_GITHUB}&page=${pagina}`, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
     repositorios.push(...lote);
     if (lote.length < 100) return repositorios;
   }
 }
+
 async function buscarProjetosJson() {
   return buscarJson(URL_PROJETOS_JSON, { cache: "no-cache" });
 }
+
 function obterTopicosRepositorio(repo) {
-  return removerItensDuplicados((Array.isArray(repo.topics) ? repo.topics : []).map(normalizarTexto));
+  return removerItensDuplicados(
+    (Array.isArray(repo.topics) ? repo.topics : []).map(normalizarTexto),
+  );
 }
+
 function identificarCategoriaRepositorio(repo) {
-  if (!repo || repo.private || repo.fork || repo.archived || repo.disabled) return null;
+  if (!repo || repo.private || repo.fork || repo.archived || repo.disabled)
+    return null;
   const topicos = obterTopicosRepositorio(repo);
   if (!topicos.includes(TOPICO_PORTFOLIO)) return null;
-  const atuais = topicos.filter(tag => Object.hasOwn(categoriasProjetos, tag));
+  const atuais = topicos.filter((tag) =>
+    Object.hasOwn(categoriasProjetos, tag),
+  );
   if (atuais.length) return atuais.length === 1 ? atuais[0] : null;
   const explicita = classificacoesLegadas[normalizarTexto(repo.full_name)];
   if (explicita) return explicita;
-  const antigas = removerItensDuplicados(topicos.map(tag => categoriasLegadas[tag]).filter(Boolean));
+  const antigas = removerItensDuplicados(
+    topicos.map((tag) => categoriasLegadas[tag]).filter(Boolean),
+  );
   return antigas.length === 1 ? antigas[0] : null;
 }
+
 function obterTecnologiasRepositorio(repo) {
   // A linguagem inferida pelo GitHub não comprova uso: os Topics são auditados.
   return normalizarTecnologias(obterTopicosRepositorio(repo));
 }
+
 function urlSegura(valor, permitirLocal = false) {
   if (typeof valor !== "string" || !valor.trim()) return "";
   try {
     const url = new URL(valor, "https://portfolio.invalid/");
-    if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) return "";
-    if (url.hostname === "portfolio.invalid") return permitirLocal && /^\.?(?:\/)?img\//.test(valor) ? valor : "";
+    if (
+      !["https:", "http:"].includes(url.protocol) ||
+      url.username ||
+      url.password
+    )
+      return "";
+    if (url.hostname === "portfolio.invalid")
+      return permitirLocal && /^\.?(?:\/)?img\//.test(valor) ? valor : "";
     return url.href;
-  } catch { return ""; }
+  } catch {
+    return "";
+  }
 }
+
 function obterBannerRepositorio(repo) {
   const partes = String(repo.full_name || "").split("/");
   if (partes.length !== 2) return "";
   return `https://raw.githubusercontent.com/${partes.map(encodeURIComponent).join("/")}/${encodeURIComponent(repo.default_branch || "main")}/img/banner.png`;
 }
+
 function converterRepositorioGitHub(repo) {
   const categoria = identificarCategoriaRepositorio(repo);
   if (!categoria) return null;
-  const origens = obterTopicosRepositorio(repo).filter(tag => Object.hasOwn(tiposProjeto, tag));
+  const origens = obterTopicosRepositorio(repo).filter((tag) =>
+    Object.hasOwn(tiposProjeto, tag),
+  );
   return {
-    id: `github-${repo.id}`, categoria,
+    id: `github-${repo.id}`,
+    categoria,
     titulo: String(repo.name || "").replace(/[-_]+/g, " "),
     descricao: repo.description || "Projeto disponível no GitHub.",
-    linkRepositorio: urlSegura(repo.html_url), linkAplicacao: urlSegura(repo.homepage),
-    arquivo: obterBannerRepositorio(repo), tecnologias: obterTecnologiasRepositorio(repo),
-    repositorio: normalizarTexto(repo.full_name), origem: "github", tipoProjeto: origens.length === 1 ? origens[0] : "",
-    destaque: obterTopicosRepositorio(repo).includes("destaque"), atualizadoEm: repo.updated_at,
+    linkRepositorio: urlSegura(repo.html_url),
+    linkAplicacao: urlSegura(repo.homepage),
+    arquivo: obterBannerRepositorio(repo),
+    tecnologias: obterTecnologiasRepositorio(repo),
+    repositorio: normalizarTexto(repo.full_name),
+    origem: "github",
+    tipoProjeto: origens.length === 1 ? origens[0] : "",
+    destaque: obterTopicosRepositorio(repo).includes("destaque"),
+    atualizadoEm: repo.updated_at,
   };
 }
+
 function converterProjetoJson(projeto) {
   if (!projeto || typeof projeto !== "object") return null;
   const anterior = normalizarTexto(projeto.categoria);
-  const categoria = Object.hasOwn(categoriasProjetos, anterior) ? anterior : classificacoesLegadas[normalizarTexto(projeto.repositorio || projeto.id)] || categoriasLegadas[anterior];
-  if (!Object.hasOwn(categoriasProjetos, categoria) || typeof projeto.titulo !== "string" || !projeto.titulo.trim()) return null;
+  const categoria = Object.hasOwn(categoriasProjetos, anterior)
+    ? anterior
+    : classificacoesLegadas[
+        normalizarTexto(projeto.repositorio || projeto.id)
+      ] || categoriasLegadas[anterior];
+  if (
+    !Object.hasOwn(categoriasProjetos, categoria) ||
+    typeof projeto.titulo !== "string" ||
+    !projeto.titulo.trim()
+  )
+    return null;
   return {
-    id: projeto.id || `json-${normalizarTexto(projeto.titulo)}`, categoria, titulo: projeto.titulo,
+    id: projeto.id || `json-${normalizarTexto(projeto.titulo)}`,
+    categoria,
+    titulo: projeto.titulo,
     descricao: projeto.descricao || "Projeto apresentado no portfólio.",
-    linkRepositorio: urlSegura(projeto.linkRepositorio || projeto.link), linkAplicacao: urlSegura(projeto.linkAplicacao),
+    linkRepositorio: urlSegura(projeto.linkRepositorio || projeto.link),
+    linkAplicacao: urlSegura(projeto.linkAplicacao),
     arquivo: urlSegura(projeto.arquivo, true) || imagensCategorias[categoria],
-    tecnologias: normalizarTecnologias(Array.isArray(projeto.tecnologias) ? projeto.tecnologias : []),
-    repositorio: normalizarTexto(projeto.repositorio), origem: "json",
-    tipoProjeto: Object.hasOwn(tiposProjeto, projeto.tipoProjeto) ? projeto.tipoProjeto : "",
-    destaque: projeto.destaque === true, atualizadoEm: projeto.atualizadoEm || null,
+    tecnologias: normalizarTecnologias(
+      Array.isArray(projeto.tecnologias) ? projeto.tecnologias : [],
+    ),
+    repositorio: normalizarTexto(projeto.repositorio),
+    origem: "json",
+    tipoProjeto: Object.hasOwn(tiposProjeto, projeto.tipoProjeto)
+      ? projeto.tipoProjeto
+      : "",
+    destaque: projeto.destaque === true,
+    atualizadoEm: projeto.atualizadoEm || null,
   };
 }
+
 function criarChaveProjeto(projeto) {
   const link = urlSegura(projeto.linkRepositorio);
-  let repositorio = normalizarTexto(projeto.repositorio).replace(/\.git\/?$/, "").replace(/\/$/, "");
+  let repositorio = normalizarTexto(projeto.repositorio)
+    .replace(/\.git\/?$/, "")
+    .replace(/\/$/, "");
   if (link) {
     const url = new URL(link);
-    if (url.hostname === "github.com") repositorio = normalizarTexto(url.pathname).replace(/^\//, "").replace(/\.git\/?$/, "").replace(/\/$/, "");
+    if (url.hostname === "github.com")
+      repositorio = normalizarTexto(url.pathname)
+        .replace(/^\//, "")
+        .replace(/\.git\/?$/, "")
+        .replace(/\/$/, "");
   }
   if (repositorio) return `repo:${repositorio}`;
   if (link) return `link:${link.replace(/\/$/, "")}`;
   return `titulo:${normalizarTexto(projeto.titulo)}`;
 }
+
 function removerProjetosDuplicados(projetos) {
   const unicos = new Map();
   for (const projeto of projetos) {
     const chave = criarChaveProjeto(projeto);
-    if (!unicos.has(chave) || (projeto.origem === "json" && unicos.get(chave).origem === "github")) unicos.set(chave, projeto);
+    if (
+      !unicos.has(chave) ||
+      (projeto.origem === "json" && unicos.get(chave).origem === "github")
+    )
+      unicos.set(chave, projeto);
   }
   return [...unicos.values()];
 }
+
 function ordenarProjetos(projetos) {
-  return [...projetos].sort((a, b) => Number(b.destaque) - Number(a.destaque) || (Date.parse(b.atualizadoEm) || 0) - (Date.parse(a.atualizadoEm) || 0) || a.titulo.localeCompare(b.titulo, "pt-BR"));
+  return [...projetos].sort(
+    (a, b) =>
+      Number(b.destaque) - Number(a.destaque) ||
+      (Date.parse(b.atualizadoEm) || 0) - (Date.parse(a.atualizadoEm) || 0) ||
+      a.titulo.localeCompare(b.titulo, "pt-BR"),
+  );
 }
+
 function criarCardProjeto(projeto) {
   const card = document.createElement("article");
   card.className = "projetos-card";
@@ -332,8 +487,15 @@ function criarCardProjeto(projeto) {
   imagem.className = "projetos-imagem";
   imagem.alt = `Banner do projeto ${projeto.titulo}`;
   imagem.loading = "lazy";
-  imagem.addEventListener("error", () => { imagem.src = imagensCategorias[projeto.categoria]; }, { once: true });
-  imagem.src = urlSegura(projeto.arquivo, true) || imagensCategorias[projeto.categoria];
+  imagem.addEventListener(
+    "error",
+    () => {
+      imagem.src = imagensCategorias[projeto.categoria];
+    },
+    { once: true },
+  );
+  imagem.src =
+    urlSegura(projeto.arquivo, true) || imagensCategorias[projeto.categoria];
   const textos = document.createElement("div");
   textos.className = "caixa-textos-projetos";
   const titulo = document.createElement("h3");
@@ -343,7 +505,12 @@ function criarCardProjeto(projeto) {
   if (projeto.tipoProjeto || projeto.destaque) {
     const origem = document.createElement("p");
     origem.className = "projeto-origem";
-    origem.textContent = [tiposProjeto[projeto.tipoProjeto], projeto.destaque ? "Destaque" : ""].filter(Boolean).join(" · ");
+    origem.textContent = [
+      tiposProjeto[projeto.tipoProjeto],
+      projeto.destaque ? "Destaque" : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
     textos.appendChild(origem);
   }
   const descricao = document.createElement("p");
@@ -357,12 +524,19 @@ function criarCardProjeto(projeto) {
     lista.setAttribute("aria-label", "Tecnologias e conceitos");
     for (const tecnologia of tecnologias) {
       const tag = document.createElement("li");
-      tag.textContent = nomesTecnologias[tecnologia] || tecnologia.replace(/-/g, " ");
+      tag.textContent =
+        nomesTecnologias[tecnologia] || tecnologia.replace(/-/g, " ");
       lista.appendChild(tag);
     }
     textos.appendChild(lista);
   }
-  for (const [url, rotulo] of [[projeto.linkRepositorio, "Ver repositório"], [projeto.linkAplicacao, projeto.linkRepositorio ? "Ver aplicação" : "Ver projeto"]]) {
+  for (const [url, rotulo] of [
+    [projeto.linkRepositorio, "Ver repositório"],
+    [
+      projeto.linkAplicacao,
+      projeto.linkRepositorio ? "Ver aplicação" : "Ver projeto",
+    ],
+  ]) {
     if (!urlSegura(url)) continue;
     const link = document.createElement("a");
     link.href = url;
@@ -376,17 +550,26 @@ function criarCardProjeto(projeto) {
   card.append(imagem, textos);
   return card;
 }
+
 function obterContainerCategoria(categoria) {
-  return document.getElementById(categoriasProjetos[categoria]?.secaoId)?.querySelector(".projetos-caixa") || null;
+  return (
+    document
+      .getElementById(categoriasProjetos[categoria]?.secaoId)
+      ?.querySelector(".projetos-caixa") || null
+  );
 }
+
 function ocultarCategoriasVazias() {
   for (const [categoria, config] of Object.entries(categoriasProjetos)) {
     const vazio = !obterContainerCategoria(categoria)?.children.length;
     const secao = document.getElementById(config.secaoId);
     if (secao) secao.hidden = vazio;
-    document.querySelectorAll(`[href="#${config.secaoId}"]`).forEach(link => { (link.closest(".projetos-card") || link).hidden = vazio; });
+    document.querySelectorAll(`[href="#${config.secaoId}"]`).forEach((link) => {
+      (link.closest(".projetos-card") || link).hidden = vazio;
+    });
   }
 }
+
 function renderizarProjetos(projetos) {
   for (const [categoria, config] of Object.entries(categoriasProjetos)) {
     const container = obterContainerCategoria(categoria);
@@ -394,7 +577,7 @@ function renderizarProjetos(projetos) {
     container.replaceChildren();
     const secao = document.getElementById(config.secaoId);
     secao.querySelector(".ver-todos-projetos")?.remove();
-    const lista = projetos.filter(projeto => projeto.categoria === categoria);
+    const lista = projetos.filter((projeto) => projeto.categoria === categoria);
     lista.forEach((projeto, indice) => {
       const card = criarCardProjeto(projeto);
       card.hidden = indice >= LIMITE_PROJETOS;
@@ -409,68 +592,110 @@ function renderizarProjetos(projetos) {
       botao.setAttribute("aria-controls", container.id);
       botao.addEventListener("click", () => {
         const expandir = botao.getAttribute("aria-expanded") !== "true";
-        [...container.children].forEach((card, indice) => { card.hidden = !expandir && indice >= LIMITE_PROJETOS; });
+        [...container.children].forEach((card, indice) => {
+          card.hidden = !expandir && indice >= LIMITE_PROJETOS;
+        });
         botao.setAttribute("aria-expanded", String(expandir));
-        botao.textContent = expandir ? "Recolher projetos" : `Ver todos os projetos (${lista.length})`;
+        botao.textContent = expandir
+          ? "Recolher projetos"
+          : `Ver todos os projetos (${lista.length})`;
       });
       secao.appendChild(botao);
     }
   }
   ocultarCategoriasVazias();
 }
+
 function extrairTituloReadme(conteudo) {
-  const texto = String(conteudo).replace(/^\s*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\s*\1\s*$/gm, "");
-  const titulo = texto.match(/^ {0,3}#\s+(.+?)(?:\s+#+)?\s*$/m)
-    || texto.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)
-    || texto.match(/^([^\n]+)\n {0,3}={3,}\s*$/m);
+  const texto = String(conteudo).replace(
+    /^\s*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\s*\1\s*$/gm,
+    "",
+  );
+  const titulo =
+    texto.match(/^ {0,3}#\s+(.+?)(?:\s+#+)?\s*$/m) ||
+    texto.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) ||
+    texto.match(/^([^\n]+)\n {0,3}={3,}\s*$/m);
   if (!titulo) return "";
   return titulo[1]
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/<[^>]*>/g, "")
     .replace(/[*_`]/g, "")
-    .replace(/&(?:amp|lt|gt|quot|apos|nbsp);/g, entidade => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'", "&nbsp;": " " })[entidade])
+    .replace(
+      /&(?:amp|lt|gt|quot|apos|nbsp);/g,
+      (entidade) =>
+        ({
+          "&amp;": "&",
+          "&lt;": "<",
+          "&gt;": ">",
+          "&quot;": '"',
+          "&apos;": "'",
+          "&nbsp;": " ",
+        })[entidade],
+    )
     .replace(/\s+/g, " ")
     .trim();
 }
 
 async function atualizarTitulosReadme(projetos) {
-  await Promise.all(projetos.map(async projeto => {
-    if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(projeto.repositorio)) return;
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-    try {
-      const resposta = await fetch(`https://api.github.com/repos/${projeto.repositorio}/readme`, {
-        headers: { Accept: "application/vnd.github.raw+json" },
-        signal: controller.signal,
-      });
-      if (!resposta.ok) return;
-      const titulo = extrairTituloReadme(await resposta.text());
-      if (titulo) projeto.titulo = titulo;
-    } catch {
-      // README ausente, limite da API ou rede indisponível: manter o título disponível.
-    } finally {
-      clearTimeout(timeout);
-    }
-  }));
+  await Promise.all(
+    projetos.map(async (projeto) => {
+      if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(projeto.repositorio)) return;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      try {
+        const resposta = await fetch(
+          `https://api.github.com/repos/${projeto.repositorio}/readme`,
+          {
+            headers: { Accept: "application/vnd.github.raw+json" },
+            signal: controller.signal,
+          },
+        );
+        if (!resposta.ok) return;
+        const titulo = extrairTituloReadme(await resposta.text());
+        if (titulo) projeto.titulo = titulo;
+      } catch {
+        // README ausente, limite da API ou rede indisponível: manter o título disponível.
+      } finally {
+        clearTimeout(timeout);
+      }
+    }),
+  );
 }
 
 async function carregarProjetos() {
   const status = document.getElementById("status-projetos");
-  const resultados = await Promise.allSettled([buscarRepositoriosGitHub(), buscarProjetosJson()]);
+  const resultados = await Promise.allSettled([
+    buscarRepositoriosGitHub(),
+    buscarProjetosJson(),
+  ]);
   const [github, manual] = resultados;
-  const projetos = ordenarProjetos(removerProjetosDuplicados([
-    ...(manual.status === "fulfilled" ? manual.value.map(converterProjetoJson).filter(Boolean) : []),
-    ...(github.status === "fulfilled" ? github.value.map(converterRepositorioGitHub).filter(Boolean) : []),
-  ]));
+  const projetos = ordenarProjetos(
+    removerProjetosDuplicados([
+      ...(manual.status === "fulfilled"
+        ? manual.value.map(converterProjetoJson).filter(Boolean)
+        : []),
+      ...(github.status === "fulfilled"
+        ? github.value.map(converterRepositorioGitHub).filter(Boolean)
+        : []),
+    ]),
+  );
   await atualizarTitulosReadme(projetos);
   renderizarProjetos(ordenarProjetos(projetos));
-  const falhas = resultados.filter(resultado => resultado.status === "rejected");
+  const falhas = resultados.filter(
+    (resultado) => resultado.status === "rejected",
+  );
   if (status) {
     status.hidden = projetos.length > 0 && falhas.length === 0;
-    status.textContent = !projetos.length ? "Nenhum projeto disponível no momento. Tente novamente mais tarde." : falhas.length ? "Parte dos projetos está indisponível no momento. Os projetos disponíveis são apresentados abaixo." : "";
+    status.textContent = !projetos.length
+      ? "Nenhum projeto disponível no momento. Tente novamente mais tarde."
+      : falhas.length
+        ? "Parte dos projetos está indisponível no momento. Os projetos disponíveis são apresentados abaixo."
+        : "";
   }
-  falhas.forEach(resultado => console.warn("Fonte de projetos indisponível:", resultado.reason.message));
+  falhas.forEach((resultado) =>
+    console.warn("Fonte de projetos indisponível:", resultado.reason.message),
+  );
 }
 document.addEventListener("DOMContentLoaded", carregarProjetos);
 
