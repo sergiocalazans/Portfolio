@@ -35,6 +35,41 @@ function setup(fetch = async () => ({ ok: true, json: async () => [] })) {
 const repo = (extra = {}) => ({ id: 1, name: 'Projeto', full_name: 'sergiocalazans/projeto', html_url: 'https://github.com/sergiocalazans/projeto', topics: ['portfolio', 'data-ai', 'python', 'pandas', 'academic'], ...extra });
 const plain = value => JSON.parse(JSON.stringify(value));
 
+function habilitarCache(ctx) {
+  const entries = new Map();
+  ctx.localStorage = { getItem: key => entries.get(key) ?? null, setItem: (key,value) => entries.set(key,value) };
+  return entries;
+}
+
+test('cache evita novas consultas à API durante quinze minutos', async () => {
+  let calls = 0;
+  const {ctx} = setup(async () => { calls++; return {ok:true,json:async()=>[repo()]}; });
+  habilitarCache(ctx);
+  await ctx.buscarRepositoriosGitHub();
+  await ctx.buscarRepositoriosGitHub();
+  assert.equal(calls,1);
+});
+
+test('falha 403 reutiliza cache de até um dia e rejeita cache mais antigo', async () => {
+  const {ctx} = setup(async()=>({ok:false,status:403}));
+  const entries = habilitarCache(ctx);
+  entries.set('portfolio:repositorios:v1',JSON.stringify({salvoEm:Date.now()-3600000,dados:[repo()]}));
+  assert.equal((await ctx.buscarRepositoriosGitHub()).length,1);
+  entries.set('portfolio:repositorios:v1',JSON.stringify({salvoEm:Date.now()-90000000,dados:[repo()]}));
+  await assert.rejects(ctx.buscarRepositoriosGitHub(),/HTTP 403/);
+});
+
+test('README usa arquivo público, sem API REST, e reutiliza título em cache', async () => {
+  const urls=[];
+  const {ctx}=setup(async url=>{urls.push(url);return {ok:true,text:async()=> '# Título real'};});
+  habilitarCache(ctx);
+  const projetos=[{repositorio:'dono/repo',titulo:'Nome anterior'}];
+  await ctx.atualizarTitulosReadme(projetos);
+  await ctx.atualizarTitulosReadme(projetos);
+  assert.deepEqual(urls,['https://raw.githubusercontent.com/dono/repo/HEAD/README.md']);
+  assert.equal(projetos[0].titulo,'Título real');
+});
+
 test('títulos vêm do H1 do README, sem formatação ou HTML executável', () => {
   const { ctx } = setup();
   assert.equal(ctx.extrairTituloReadme('# Brasileirão Analytics\n\n## Sobre'), 'Brasileirão Analytics');

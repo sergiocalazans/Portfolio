@@ -30,7 +30,9 @@ Respeitar até 20 Topics por repositório, com letras minúsculas, números e h�
 
 Os cards mostram até seis tags, normalizadas pelo dicionário de `script.js`. Linguagens de implementação e ferramentas representativas têm prioridade sobre conceitos secundários e HTML/CSS. Controle, categoria e origem não entram nessa lista. `data-analysis` continua sendo um conceito técnico válido.
 
-Os títulos dos cards vêm do título principal do README de cada repositório, inclusive dos projetos compartilhados cadastrados no JSON. O carregamento consulta `/repos/{proprietário}/{repositório}/readme` em formato texto e reconhece títulos Markdown e HTML. Isso acrescenta uma requisição por projeto à API pública. Se o README estiver ausente, não tiver título ou a consulta falhar/atingir o limite da API, mantém o título cadastrado ou o nome do repositório. Projetos externos sem repositório, como o material do TJPR, usam o título do JSON.
+Os títulos dos cards vêm do título principal do README de cada repositório, inclusive dos projetos compartilhados cadastrados no JSON. O carregamento lê `README.md` na branch padrão pelo endereço `raw.githubusercontent.com/{proprietário}/{repositório}/HEAD/README.md`, sem consumir a cota da API REST, e reconhece títulos Markdown e HTML. Os títulos ficam em cache local por um dia. Se o arquivo não existir nesse caminho, não tiver título ou a consulta falhar, mantém o título cadastrado ou o nome do repositório. Projetos externos sem repositório, como o material do TJPR, usam o título do JSON.
+
+A lista de repositórios fica em cache local por 15 minutos. Em caso de falha, incluindo HTTP 403 por limite de requisições, o site pode reutilizar a última lista salva há menos de um dia. Sem cache disponível, os projetos manuais continuam funcionando. O cache é opcional e não exige cookies ou credenciais; quando o navegador bloqueia o armazenamento, o carregamento continua pela rede. A API pública sem autenticação limita as consultas por IP, portanto não coloque tokens no JavaScript para contornar esse limite.
 
 Exemplo real auditado: **Curriculum Advisor**, implementado com fatos e regras em SWI-Prolog:
 

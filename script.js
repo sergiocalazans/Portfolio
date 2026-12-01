@@ -315,14 +315,51 @@ async function buscarJson(url, opcoes = {}) {
   }
 }
 
+const CACHE_REPOSITORIOS = "portfolio:repositorios:v1";
+const QUINZE_MINUTOS = 15 * 60 * 1000;
+const UM_DIA = 24 * 60 * 60 * 1000;
+
+function lerCache(chave, validade) {
+  try {
+    const cache = JSON.parse(localStorage.getItem(chave));
+    if (cache && Date.now() - cache.salvoEm < validade) return cache.dados;
+  } catch {
+    // Armazenamento bloqueado ou inválido não impede o carregamento.
+  }
+  return null;
+}
+
+function salvarCache(chave, dados) {
+  try {
+    localStorage.setItem(chave, JSON.stringify({ salvoEm: Date.now(), dados }));
+  } catch {
+    // O cache é opcional, inclusive em navegação privada.
+  }
+}
+
 async function buscarRepositoriosGitHub() {
+  const cache = lerCache(CACHE_REPOSITORIOS, QUINZE_MINUTOS);
+  if (Array.isArray(cache)) return cache;
+
   const repositorios = [];
-  for (let pagina = 1; ; pagina++) {
-    const lote = await buscarJson(`${URL_REPOSITORIOS_GITHUB}&page=${pagina}`, {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    repositorios.push(...lote);
-    if (lote.length < 100) return repositorios;
+  try {
+    for (let pagina = 1; ; pagina++) {
+      const lote = await buscarJson(
+        `${URL_REPOSITORIOS_GITHUB}&page=${pagina}`,
+        {
+          headers: { Accept: "application/vnd.github+json" },
+        },
+      );
+      repositorios.push(...lote);
+      if (lote.length < 100) {
+        salvarCache(CACHE_REPOSITORIOS, repositorios);
+        return repositorios;
+      }
+    }
+  } catch (erro) {
+    const anteriores = lerCache(CACHE_REPOSITORIOS, UM_DIA);
+    if (Array.isArray(anteriores)) return anteriores;
+    throw erro;
   }
 }
 
@@ -641,19 +678,27 @@ async function atualizarTitulosReadme(projetos) {
   await Promise.all(
     projetos.map(async (projeto) => {
       if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(projeto.repositorio)) return;
+      const chaveCache = `portfolio:readme:v1:${projeto.repositorio}`;
+      const tituloSalvo = lerCache(chaveCache, UM_DIA);
+      if (typeof tituloSalvo === "string" && tituloSalvo) {
+        projeto.titulo = tituloSalvo;
+        return;
+      }
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 5000);
       try {
         const resposta = await fetch(
-          `https://api.github.com/repos/${projeto.repositorio}/readme`,
+          `https://raw.githubusercontent.com/${projeto.repositorio}/HEAD/README.md`,
           {
-            headers: { Accept: "application/vnd.github.raw+json" },
             signal: controller.signal,
           },
         );
         if (!resposta.ok) return;
         const titulo = extrairTituloReadme(await resposta.text());
-        if (titulo) projeto.titulo = titulo;
+        if (titulo) {
+          projeto.titulo = titulo;
+          salvarCache(chaveCache, titulo);
+        }
       } catch {
         // README ausente, limite da API ou rede indisponível: manter o título disponível.
       } finally {
