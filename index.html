@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfólio de Sérgio Calazans, estudante de Ciência da Computação, com projetos em desenvolvimento web, dados, automação e banco de dados."
+      content="Portfólio de Sérgio Calazans, estudante de Ciência da Computação, com projetos em dados e inteligência artificial, desenvolvimento de software, automação de processos e Internet das Coisas."
     />
     <meta name="author" content="Sérgio Calazans" />
     <link rel="icon" href="./img/icons/favicon.png" type="image/x-icon" />
@@ -403,182 +403,65 @@
 
     <section id="projetos" class="projetos">
       <h2 class="projetos-titulo">Meus Projetos</h2>
-
+      <p id="status-projetos" role="status" aria-live="polite">Carregando projetos…</p>
       <div class="projetos-caixa">
-        <div class="projetos-card">
-          <a href="#projetos-academicos" class="link-categoria">
-            <img
-              src="./img/banners/academico.jpg"
-              alt="Projetos Acadêmicos"
-              class="projetos-imagem"
-            />
-
+        <div class="projetos-card" data-categoria="data-ai" hidden>
+          <a href="#projetos-dados-ia" class="link-categoria">
+            <img src="./img/banners/ciencia-de-dados.jpg" alt="Dados e Inteligência Artificial" class="projetos-imagem" loading="lazy" />
             <div class="caixa-textos-projetos">
-              <h3 class="info-projetos">Acadêmicos</h3>
-
-              <p class="p-projetos">
-                Projetos desenvolvidos durante disciplinas, trabalhos e
-                atividades acadêmicas.
-              </p>
+              <h3 class="info-projetos">Dados e Inteligência Artificial</h3>
+              <p class="p-projetos">Análise e processamento de dados, modelos preditivos e inteligência artificial simbólica.</p>
             </div>
           </a>
         </div>
-
-        <div class="projetos-card">
-          <a href="#projetos-analise-de-dados" class="link-categoria">
-            <img
-              src="./img/banners/analise-de-dados.jpg"
-              alt="Projetos de Análise de Dados"
-              class="projetos-imagem"
-            />
-
+        <div class="projetos-card" data-categoria="software-development" hidden>
+          <a href="#projetos-desenvolvimento-software" class="link-categoria">
+            <img src="./img/banners/pessoais.jpg" alt="Desenvolvimento de Software" class="projetos-imagem" loading="lazy" />
             <div class="caixa-textos-projetos">
-              <h3 class="info-projetos">Análise de Dados</h3>
-
-              <p class="p-projetos">
-                Projetos de tratamento, exploração, visualização e interpretação
-                de dados.
-              </p>
+              <h3 class="info-projetos">Desenvolvimento de Software</h3>
+              <p class="p-projetos">Aplicações web e desktop, sistemas, jogos e soluções de engenharia de software.</p>
             </div>
           </a>
         </div>
-
-        <div class="projetos-card">
-          <a href="#projetos-automacao-web-rpa" class="link-categoria">
-            <img
-              src="./img/banners/automacao.png"
-              alt="Projetos de Automação Web e RPA"
-              class="projetos-imagem"
-            />
-
+        <div class="projetos-card" data-categoria="automation" hidden>
+          <a href="#projetos-automacao-processos" class="link-categoria">
+            <img src="./img/banners/automacao.png" alt="Automação de Processos" class="projetos-imagem" loading="lazy" />
             <div class="caixa-textos-projetos">
-              <h3 class="info-projetos">Automação Web e RPA</h3>
-
-              <p class="p-projetos">
-                Automações de tarefas e processos utilizando Python, Selenium,
-                PyAutoGUI, Power Automate e outras ferramentas.
-              </p>
+              <h3 class="info-projetos">Automação de Processos</h3>
+              <p class="p-projetos">Automação de tarefas e integração de ferramentas para otimizar processos.</p>
             </div>
           </a>
         </div>
-
-        <div class="projetos-card">
-          <a href="#projetos-banco-de-dados" class="link-categoria">
-            <img
-              src="./img/banners/banco-de-dados.png"
-              alt="Projetos de Banco de Dados"
-              class="projetos-imagem"
-            />
-
+        <div class="projetos-card" data-categoria="iot" hidden>
+          <a href="#projetos-internet-das-coisas" class="link-categoria">
+            <img src="./img/banners/internet-das-coisas.jpeg" alt="Internet das Coisas" class="projetos-imagem" loading="lazy" />
             <div class="caixa-textos-projetos">
-              <h3 class="info-projetos">Banco de Dados</h3>
-
-              <p class="p-projetos">
-                Projetos de modelagem, consultas SQL e integração de bancos de
-                dados com aplicações.
-              </p>
-            </div>
-          </a>
-        </div>
-
-        <div class="projetos-card">
-          <a href="#projetos-ciencia-de-dados" class="link-categoria">
-            <img
-              src="./img/banners/ciencia-de-dados.jpg"
-              alt="Projetos de Ciência de Dados"
-              class="projetos-imagem"
-            />
-
-            <div class="caixa-textos-projetos">
-              <h3 class="info-projetos">Ciência de Dados</h3>
-
-              <p class="p-projetos">
-                Projetos de machine learning, processamento de dados e modelos
-                preditivos.
-              </p>
-            </div>
-          </a>
-        </div>
-
-        <div class="projetos-card">
-          <a href="#projetos-desenvolvimento-web" class="link-categoria">
-            <img
-              src="./img/banners/pessoais.jpg"
-              alt="Projetos de Desenvolvimento Web"
-              class="projetos-imagem"
-            />
-
-            <div class="caixa-textos-projetos">
-              <h3 class="info-projetos">Desenvolvimento Web</h3>
-
-              <p class="p-projetos">
-                Aplicações e páginas web desenvolvidas com tecnologias de
-                frontend e backend.
-              </p>
-            </div>
-          </a>
-        </div>
-
-        <div class="projetos-card">
-          <a href="#projetos-profissionais" class="link-categoria">
-            <img
-              src="./img/banners/profissional.jpg"
-              alt="Projetos Profissionais"
-              class="projetos-imagem"
-            />
-
-            <div class="caixa-textos-projetos">
-              <h3 class="info-projetos">Profissionais</h3>
-
-              <p class="p-projetos">
-                Projetos e soluções desenvolvidos durante experiências
-                profissionais.
-              </p>
+              <h3 class="info-projetos">Internet das Coisas</h3>
+              <p class="p-projetos">Sistemas embarcados, sensores e comunicação entre dispositivos conectados.</p>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <section id="projetos-academicos" class="projetos categoria-projetos">
-      <h2 class="projetos-titulo">Acadêmicos</h2>
-      <div class="projetos-caixa"></div>
+    <section id="projetos-dados-ia" class="projetos categoria-projetos" hidden aria-labelledby="titulo-data-ai">
+      <h2 id="titulo-data-ai" class="projetos-titulo">Dados e Inteligência Artificial</h2>
+      <div class="projetos-caixa" id="lista-data-ai"></div>
     </section>
 
-    <section id="projetos-analise-de-dados" class="projetos categoria-projetos">
-      <h2 class="projetos-titulo">Análise de Dados</h2>
-      <div class="projetos-caixa"></div>
+    <section id="projetos-desenvolvimento-software" class="projetos categoria-projetos" hidden aria-labelledby="titulo-software-development">
+      <h2 id="titulo-software-development" class="projetos-titulo">Desenvolvimento de Software</h2>
+      <div class="projetos-caixa" id="lista-software-development"></div>
     </section>
 
-    <section
-      id="projetos-automacao-web-rpa"
-      class="projetos categoria-projetos"
-    >
-      <h2 class="projetos-titulo">Automação Web e RPA</h2>
-      <div class="projetos-caixa"></div>
+    <section id="projetos-automacao-processos" class="projetos categoria-projetos" hidden aria-labelledby="titulo-automation">
+      <h2 id="titulo-automation" class="projetos-titulo">Automação de Processos</h2>
+      <div class="projetos-caixa" id="lista-automation"></div>
     </section>
 
-    <section id="projetos-banco-de-dados" class="projetos categoria-projetos">
-      <h2 class="projetos-titulo">Banco de Dados</h2>
-      <div class="projetos-caixa"></div>
-    </section>
-
-    <section id="projetos-ciencia-de-dados" class="projetos categoria-projetos">
-      <h2 class="projetos-titulo">Ciência de Dados</h2>
-      <div class="projetos-caixa"></div>
-    </section>
-
-    <section
-      id="projetos-desenvolvimento-web"
-      class="projetos categoria-projetos"
-    >
-      <h2 class="projetos-titulo">Desenvolvimento Web</h2>
-      <div class="projetos-caixa"></div>
-    </section>
-
-    <section id="projetos-profissionais" class="projetos categoria-projetos">
-      <h2 class="projetos-titulo">Profissionais</h2>
-      <div class="projetos-caixa"></div>
+    <section id="projetos-internet-das-coisas" class="projetos categoria-projetos" hidden aria-labelledby="titulo-iot">
+      <h2 id="titulo-iot" class="projetos-titulo">Internet das Coisas</h2>
+      <div class="projetos-caixa" id="lista-iot"></div>
     </section>
 
     <section id="contato" class="contato">

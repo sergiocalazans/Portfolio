@@ -27,866 +27,415 @@ function enviarMsg(event) {
 // =======================================================
 
 const USUARIO_GITHUB = "sergiocalazans";
-
-const URL_REPOSITORIOS_GITHUB =
-  `https://api.github.com/users/${USUARIO_GITHUB}/repos` +
-  "?type=owner&sort=updated&direction=desc&per_page=100";
-
+const URL_REPOSITORIOS_GITHUB = `https://api.github.com/users/${USUARIO_GITHUB}/repos?type=owner&sort=updated&per_page=100`;
 const URL_PROJETOS_JSON = "./projetos.json";
-
 const TOPICO_PORTFOLIO = "portfolio";
+const LIMITE_PROJETOS = 6;
+const LIMITE_TECNOLOGIAS = 6;
 
 const categoriasProjetos = {
-  academic: {
-    nome: "Acadêmico",
-    secaoId: "projetos-academicos",
-  },
-
-  "data-analysis": {
-    nome: "Análise de Dados",
-    secaoId: "projetos-analise-de-dados",
-  },
-
-  "automation": {
-    nome: "Automação Web e RPA",
-    secaoId: "projetos-automacao-web-rpa",
-  },
-
-  "database": {
-    nome: "Banco de Dados",
-    secaoId: "projetos-banco-de-dados",
-  },
-
-  "data-science": {
-    nome: "Ciência de Dados",
-    secaoId: "projetos-ciencia-de-dados",
-  },
-
-  "web-development": {
-    nome: "Desenvolvimento Web",
-    secaoId: "projetos-desenvolvimento-web",
-  },
-
-  profissional: {
-    nome: "Profissional",
-    secaoId: "projetos-profissionais",
-  },
+  "data-ai": { nome: "Dados e Inteligência Artificial", secaoId: "projetos-dados-ia" },
+  "software-development": { nome: "Desenvolvimento de Software", secaoId: "projetos-desenvolvimento-software" },
+  automation: { nome: "Automação de Processos", secaoId: "projetos-automacao-processos" },
+  iot: { nome: "Internet das Coisas", secaoId: "projetos-internet-das-coisas" },
 };
-
 const imagensCategorias = {
-  academic: "./img/banners/academico.jpg",
-
-  "data-analysis":
-    "./img/banners/analise-de-dados.jpg",
-
-  "automation":
-    "./img/banners/automacao.png",
-
-  "database":
-    "./img/banners/banco-de-dados.png",
-
-  "data-science":
-    "./img/banners/ciencia-de-dados.jpg",
-
-  "web-development":
-    "./img/banners/pessoais.jpg",
-
-  profissional:
-    "./img/banners/profissional.jpg",
+  "data-ai": "./img/banners/ciencia-de-dados.jpg",
+  "software-development": "./img/banners/pessoais.jpg",
+  automation: "./img/banners/automacao.png",
+  iot: "./img/banners/internet-das-coisas.jpeg",
 };
+const tiposProjeto = {
+  academic: "Acadêmico",
+  personal: "Pessoal",
+  professional: "Profissional",
+  freelance: "Freelancer",
+  research: "Pesquisa",
+};
+// Compatibilidade da migração: origem acadêmica/profissional nunca define categoria.
+const categoriasLegadas = {
+  "data-science": "data-ai",
+  "data-analysis": "data-ai",
+  dados: "data-ai",
+  "web-development": "software-development",
+  "internet-of-things": "iot",
+};
+const classificacoesLegadas = {
+  "sergiocalazans/brasileirao-analytics": "data-ai",
+  "sergiocalazans/curriculum-advisor": "data-ai",
+  "sergiocalazans/sistema-x": "software-development",
+  "sergiocalazans/data-food-management-system": "software-development",
+  "sergiocalazans/db-academic-system": "software-development",
+  "glaucia05/jogodamaspoo": "software-development",
+  "willian14551/karaoke-letter": "software-development",
+  "portfolio-estagio-tjpr": "automation",
+};
+const nomesTecnologias = {
+  "file-handling": "Manipulação de Arquivos",
+  "structured-data": "Dados Estruturados",
+  python: "Python",
+  javascript: "JavaScript",
+  typescript: "TypeScript",
+  java: "Java",
+  c: "C",
+  "c-plus-plus": "C++",
+  haskell: "Haskell",
+  prolog: "Prolog",
+  php: "PHP",
+  html: "HTML",
+  css: "CSS",
+  sql: "SQL",
+  react: "React",
+  vite: "Vite.js",
+  nodejs: "Node.js",
+  flask: "Flask",
+  pandas: "Pandas",
+  numpy: "NumPy",
+  pyspark: "PySpark",
+  "apache-spark": "Apache Spark",
+  "spark-sql": "Spark SQL",
+  hadoop: "Hadoop",
+  mapreduce: "MapReduce",
+  hdfs: "HDFS",
+  "scikit-learn": "Scikit-learn",
+  mysql: "MySQL",
+  sqlalchemy: "SQLAlchemy",
+  postgresql: "PostgreSQL",
+  docker: "Docker",
+  streamlit: "Streamlit",
+  plotly: "Plotly",
+  matplotlib: "Matplotlib",
+  openpyxl: "OpenPyXL",
+  reportlab: "ReportLab",
+  gunicorn: "Gunicorn",
+  pymysql: "PyMySQL",
+  esp32: "ESP32",
+  arduino: "Arduino",
+  micropython: "MicroPython",
+  mqtt: "MQTT",
+  tcp: "TCP",
+  udp: "UDP",
+  "paho-mqtt": "Paho MQTT",
+  sensors: "Sensores",
+  "socket-programming": "Sockets",
+  "client-server": "Cliente-servidor",
+  "embedded-systems": "Sistemas Embarcados",
+  "smart-city": "Smart City",
+  "power-automate": "Power Automate",
+  "office-scripts": "Office Scripts",
+  excel: "Excel",
+  sharepoint: "SharePoint",
+  rpa: "RPA",
+  pyautogui: "PyAutoGUI",
+  keyboard: "Keyboard",
+  selenium: "Selenium",
+  "process-automation": "Automação de Processos",
+  "document-processing": "Processamento de Documentos",
+  "data-extraction": "Extração de Dados",
+  p5js: "p5.js",
+  "p5-sound": "p5.sound",
+  "swi-prolog": "SWI-Prolog",
+  swing: "Swing",
+  maven: "Maven",
+  junit: "JUnit",
+  oop: "POO",
+  "symbolic-ai": "IA Simbólica",
+  "functional-programming": "Programação Funcional",
+  "logic-programming": "Programação Lógica",
+  "design-patterns": "Padrões de Projeto",
+  "software-architecture": "Arquitetura de Software",
+  "expert-system": "Sistema Especialista",
+  "knowledge-base": "Base de Conhecimento",
+  "data-analysis": "Análise de Dados",
+  "machine-learning": "Machine Learning",
+  "artificial-intelligence": "Inteligência Artificial",
+  "big-data": "Big Data",
+  "data-processing": "Processamento de Dados",
+  "data-visualization": "Visualização de Dados",
+  "distributed-computing": "Computação Distribuída",
+  "sports-analytics": "Análise Esportiva",
+  etl: "ETL",
+  "game-development": "Desenvolvimento de Jogos",
+  "creative-coding": "Programação Criativa",
+  "object-persistence": "Persistência de Objetos",
+  "data-structures": "Estruturas de Dados",
+  "binary-search-tree": "Árvore de Busca Binária",
+  "linked-list": "Lista Encadeada",
+  "stored-procedures": "Procedimentos Armazenados",
+  "database-design": "Modelagem de Dados",
+  json: "JSON",
+  "rest-api": "API REST",
+  "css-grid": "CSS Grid",
+  "jupyter-notebook": "Jupyter Notebook",
+};
+const sinonimosTecnicos = {
+  html5: "html",
+  css3: "css",
+  js: "javascript",
+  ts: "typescript",
+  "node.js": "nodejs",
+  "node-js": "nodejs",
+  reactjs: "react",
+  "react.js": "react",
+  "pandas-python": "pandas",
+  "apache-hadoop": "hadoop",
+  "p5.js": "p5js",
+  "p5.sound": "p5-sound",
+  "c++": "c-plus-plus",
+  cpp: "c-plus-plus",
+  "language-c": "c",
+  poo: "oop",
+  "programacao-orientada-a-objetos": "oop",
+  "analise-de-dados": "data-analysis",
+  "pyautogui-automation": "pyautogui",
+};
+const topicosInternos = new Set([TOPICO_PORTFOLIO, "destaque", ...Object.keys(categoriasProjetos), ...Object.keys(tiposProjeto), "academic-project", "university-project", "profissional", "dados", "database", "web-development", "internet-of-things", "data-science"]);
+const linguagens = ["python", "javascript", "typescript", "java", "c", "c-plus-plus", "haskell", "prolog", "php", "sql", "micropython", "html", "css"];
+const tecnologiasPrioritarias = ["flask", "mysql", "sqlalchemy", "docker", "swi-prolog", "symbolic-ai", "functional-programming", "apache-spark", "pyspark", "spark-sql", "hadoop", "mapreduce", "streamlit", "pandas", "scikit-learn", "plotly", "numpy", "esp32", "mqtt", "tcp", "udp", "power-automate", "office-scripts", "excel", "pyautogui", "swing", "p5js", "p5-sound"];
 
-/**
- * Converte textos para um formato padronizado.
- */
 function normalizarTexto(texto = "") {
-  return texto
-    .toString()
-    .toLowerCase()
-    .trim()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+  return String(texto ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
-
-/**
- * Busca os repositórios públicos do GitHub.
- */
-async function buscarRepositoriosGitHub() {
-  const resposta = await fetch(
-    URL_REPOSITORIOS_GITHUB,
-    {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-      },
-    }
-  );
-
-  if (!resposta.ok) {
-    throw new Error(
-      `Erro ${resposta.status} ao buscar os repositórios do GitHub.`
-    );
-  }
-
-  return resposta.json();
-}
-
-/**
- * Busca os projetos cadastrados no projetos.json.
- */
-async function buscarProjetosJson() {
-  const resposta = await fetch(
-    URL_PROJETOS_JSON,
-    {
-      cache: "no-cache",
-    }
-  );
-
-  if (!resposta.ok) {
-    throw new Error(
-      `Erro ${resposta.status} ao carregar projetos.json.`
-    );
-  }
-
-  const projetos = await resposta.json();
-
-  if (!Array.isArray(projetos)) {
-    throw new Error(
-      "O projetos.json precisa conter um array de projetos."
-    );
-  }
-
-  return projetos;
-}
-
-/**
- * Retorna os tópicos do repositório em letras minúsculas.
- */
-function obterTopicosRepositorio(repo) {
-  if (!Array.isArray(repo.topics)) {
-    return [];
-  }
-
-  return repo.topics.map((topico) =>
-    normalizarTexto(topico)
-  );
-}
-
-/**
- * Verifica se o repositório atende às regras do portfólio.
- *
- * O repositório precisa:
- * - ser público;
- * - não ser fork;
- * - não estar arquivado;
- * - possuir o tópico "portfolio";
- * - possuir exatamente um tópico de categoria.
- */
-function identificarCategoriaRepositorio(repo) {
-  const topicos = obterTopicosRepositorio(repo);
-
-  if (!topicos.includes(TOPICO_PORTFOLIO)) {
-    return null;
-  }
-
-  const categoriasEncontradas = Object.keys(
-    categoriasProjetos
-  ).filter((categoria) =>
-    topicos.includes(categoria)
-  );
-
-  if (categoriasEncontradas.length === 0) {
-    console.warn(
-      `O repositório "${repo.name}" possui o tópico ` +
-      `"portfolio", mas não possui uma categoria válida.`
-    );
-
-    return null;
-  }
-
-  if (categoriasEncontradas.length > 1) {
-    console.warn(
-      `O repositório "${repo.name}" possui mais de uma categoria:`,
-      categoriasEncontradas
-    );
-
-    return null;
-  }
-
-  return categoriasEncontradas[0];
-}
-
-/**
- * Remove os tópicos usados internamente pelo portfólio.
- */
-function obterTecnologiasRepositorio(repo) {
-  const topicosControle = [
-    TOPICO_PORTFOLIO,
-    ...Object.keys(categoriasProjetos),
-  ];
-
-  return obterTopicosRepositorio(repo)
-    .filter((topico) =>
-      !topicosControle.includes(topico)
-    )
-    .slice(0, 6);
-}
-
-/**
- * Formata o nome do repositório como título.
- */
-function formatarTituloRepositorio(nome = "") {
-  return nome
-    .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (letra) =>
-      letra.toUpperCase()
-    );
-}
-
-/**
- * Remove tecnologias repetidas.
- */
 function removerItensDuplicados(itens = []) {
-  const encontrados = new Set();
-
-  return itens.filter((item) => {
+  const vistos = new Set();
+  return itens.filter(item => {
     const chave = normalizarTexto(item);
-
-    if (!chave || encontrados.has(chave)) {
-      return false;
-    }
-
-    encontrados.add(chave);
+    if (!chave || vistos.has(chave)) return false;
+    vistos.add(chave);
     return true;
   });
 }
-
-/**
- * Monta a URL pública do banner armazenado no repositório.
- *
- * Estrutura esperada:
- * img/banner.png
- */
+function normalizarTecnologia(valor) {
+  const chave = normalizarTexto(valor).replace(/\s+/g, "-");
+  return sinonimosTecnicos[chave] || chave;
+}
+function normalizarTecnologias(itens = []) {
+  return removerItensDuplicados(itens.map(normalizarTecnologia)).filter(tag => !topicosInternos.has(tag));
+}
+function selecionarTecnologias(itens) {
+  const principais = linguagens.filter(tag => !["html", "css"].includes(tag));
+  const prioridade = tag => principais.includes(tag) ? principais.indexOf(tag) : tecnologiasPrioritarias.includes(tag) ? 20 + tecnologiasPrioritarias.indexOf(tag) : 100;
+  return normalizarTecnologias(itens).sort((a, b) => prioridade(a) - prioridade(b)).slice(0, LIMITE_TECNOLOGIAS);
+}
+async function buscarJson(url, opcoes = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const resposta = await fetch(url, { ...opcoes, signal: controller.signal });
+    if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+    const dados = await resposta.json();
+    if (!Array.isArray(dados)) throw new Error("A fonte deve retornar uma lista.");
+    return dados;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+async function buscarRepositoriosGitHub() {
+  const repositorios = [];
+  for (let pagina = 1; ; pagina++) {
+    const lote = await buscarJson(`${URL_REPOSITORIOS_GITHUB}&page=${pagina}`, { headers: { Accept: "application/vnd.github+json" } });
+    repositorios.push(...lote);
+    if (lote.length < 100) return repositorios;
+  }
+}
+async function buscarProjetosJson() {
+  return buscarJson(URL_PROJETOS_JSON, { cache: "no-cache" });
+}
+function obterTopicosRepositorio(repo) {
+  return removerItensDuplicados((Array.isArray(repo.topics) ? repo.topics : []).map(normalizarTexto));
+}
+function identificarCategoriaRepositorio(repo) {
+  if (!repo || repo.private || repo.fork || repo.archived || repo.disabled) return null;
+  const topicos = obterTopicosRepositorio(repo);
+  if (!topicos.includes(TOPICO_PORTFOLIO)) return null;
+  const atuais = topicos.filter(tag => Object.hasOwn(categoriasProjetos, tag));
+  if (atuais.length) return atuais.length === 1 ? atuais[0] : null;
+  const explicita = classificacoesLegadas[normalizarTexto(repo.full_name)];
+  if (explicita) return explicita;
+  const antigas = removerItensDuplicados(topicos.map(tag => categoriasLegadas[tag]).filter(Boolean));
+  return antigas.length === 1 ? antigas[0] : null;
+}
+function obterTecnologiasRepositorio(repo) {
+  // A linguagem inferida pelo GitHub não comprova uso: os Topics são auditados.
+  return normalizarTecnologias(obterTopicosRepositorio(repo));
+}
+function urlSegura(valor, permitirLocal = false) {
+  if (typeof valor !== "string" || !valor.trim()) return "";
+  try {
+    const url = new URL(valor, "https://portfolio.invalid/");
+    if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) return "";
+    if (url.hostname === "portfolio.invalid") return permitirLocal && /^\.?(?:\/)?img\//.test(valor) ? valor : "";
+    return url.href;
+  } catch { return ""; }
+}
 function obterBannerRepositorio(repo) {
-  if (!repo.full_name || !repo.default_branch) {
-    return "";
-  }
-
-  const caminhoBanner = "img/banner.png";
-
-  return (
-    `https://raw.githubusercontent.com/` +
-    `${repo.full_name}/` +
-    `${repo.default_branch}/` +
-    `${caminhoBanner}`
-  );
+  const partes = String(repo.full_name || "").split("/");
+  if (partes.length !== 2) return "";
+  return `https://raw.githubusercontent.com/${partes.map(encodeURIComponent).join("/")}/${encodeURIComponent(repo.default_branch || "main")}/img/banner.png`;
 }
-
-/**
- * Converte um repositório do GitHub para a estrutura
- * interna utilizada pelo portfólio.
- */
 function converterRepositorioGitHub(repo) {
-  const categoria =
-    identificarCategoriaRepositorio(repo);
-
-  if (!categoria) {
-    return null;
-  }
-
-  const tecnologias = [];
-
-  if (repo.language) {
-    tecnologias.push(repo.language);
-  }
-
-  tecnologias.push(
-    ...obterTecnologiasRepositorio(repo)
-  );
-
+  const categoria = identificarCategoriaRepositorio(repo);
+  if (!categoria) return null;
+  const origens = obterTopicosRepositorio(repo).filter(tag => Object.hasOwn(tiposProjeto, tag));
   return {
-    id: `github-${repo.id}`,
-
-    categoria,
-
-    titulo:
-      formatarTituloRepositorio(repo.name),
-
-    descricao:
-      repo.description ||
-      "Projeto disponível no GitHub.",
-
-    linkRepositorio:
-      repo.html_url,
-
-    linkAplicacao:
-      repo.homepage || "",
-
-    /*
-     * O banner será carregado diretamente de:
-     * img/banner.png
-     *
-     * dentro do próprio repositório.
-     */
-    arquivo:
-      obterBannerRepositorio(repo),
-
-    tecnologias:
-      removerItensDuplicados(tecnologias),
-
-    repositorio:
-      normalizarTexto(repo.full_name),
-
-    origem:
-      "github",
-
-    destaque:
-      obterTopicosRepositorio(repo).includes(
-        "destaque"
-      ),
-
-    atualizadoEm:
-      repo.updated_at,
+    id: `github-${repo.id}`, categoria,
+    titulo: String(repo.name || "").replace(/[-_]+/g, " "),
+    descricao: repo.description || "Projeto disponível no GitHub.",
+    linkRepositorio: urlSegura(repo.html_url), linkAplicacao: urlSegura(repo.homepage),
+    arquivo: obterBannerRepositorio(repo), tecnologias: obterTecnologiasRepositorio(repo),
+    repositorio: normalizarTexto(repo.full_name), origem: "github", tipoProjeto: origens.length === 1 ? origens[0] : "",
+    destaque: obterTopicosRepositorio(repo).includes("destaque"), atualizadoEm: repo.updated_at,
   };
 }
-
-/**
- * Valida e converte um projeto do projetos.json.
- */
 function converterProjetoJson(projeto) {
-  const categoria =
-    normalizarTexto(projeto.categoria);
-
-  if (!categoriasProjetos[categoria]) {
-    console.warn(
-      `Categoria inválida no projetos.json: "${projeto.categoria}".`,
-      projeto
-    );
-
-    return null;
-  }
-
-  if (!projeto.titulo) {
-    console.warn(
-      "Projeto sem título no projetos.json:",
-      projeto
-    );
-
-    return null;
-  }
-
+  if (!projeto || typeof projeto !== "object") return null;
+  const anterior = normalizarTexto(projeto.categoria);
+  const categoria = Object.hasOwn(categoriasProjetos, anterior) ? anterior : classificacoesLegadas[normalizarTexto(projeto.repositorio || projeto.id)] || categoriasLegadas[anterior];
+  if (!Object.hasOwn(categoriasProjetos, categoria) || typeof projeto.titulo !== "string" || !projeto.titulo.trim()) return null;
   return {
-    id:
-      projeto.id ||
-      `json-${normalizarTexto(
-        projeto.titulo
-      ).replace(/\s+/g, "-")}`,
-
-    categoria,
-
-    titulo: projeto.titulo,
-
-    descricao:
-      projeto.descricao ||
-      "Projeto apresentado no portfólio.",
-
-    linkRepositorio:
-      projeto.linkRepositorio ||
-      projeto.link ||
-      "",
-
-    linkAplicacao:
-      projeto.linkAplicacao ||
-      "",
-
-    arquivo:
-      projeto.arquivo ||
-      imagensCategorias[categoria] ||
-      "./img/banners/github-projeto.png",
-
-    tecnologias:
-      Array.isArray(projeto.tecnologias)
-        ? removerItensDuplicados(
-          projeto.tecnologias
-        )
-        : [],
-
-    repositorio:
-      projeto.repositorio
-        ? normalizarTexto(
-          projeto.repositorio
-        )
-        : "",
-
-    origem:
-      projeto.origem ||
-      "json",
-
-    destaque:
-      Boolean(projeto.destaque),
-
-    atualizadoEm:
-      projeto.atualizadoEm ||
-      null,
+    id: projeto.id || `json-${normalizarTexto(projeto.titulo)}`, categoria, titulo: projeto.titulo,
+    descricao: projeto.descricao || "Projeto apresentado no portfólio.",
+    linkRepositorio: urlSegura(projeto.linkRepositorio || projeto.link), linkAplicacao: urlSegura(projeto.linkAplicacao),
+    arquivo: urlSegura(projeto.arquivo, true) || imagensCategorias[categoria],
+    tecnologias: normalizarTecnologias(Array.isArray(projeto.tecnologias) ? projeto.tecnologias : []),
+    repositorio: normalizarTexto(projeto.repositorio), origem: "json",
+    tipoProjeto: Object.hasOwn(tiposProjeto, projeto.tipoProjeto) ? projeto.tipoProjeto : "",
+    destaque: projeto.destaque === true, atualizadoEm: projeto.atualizadoEm || null,
   };
 }
-
-/**
- * Cria uma chave utilizada para detectar projetos duplicados.
- */
 function criarChaveProjeto(projeto) {
-  if (projeto.repositorio) {
-    return `repositorio:${projeto.repositorio}`;
+  const link = urlSegura(projeto.linkRepositorio);
+  let repositorio = normalizarTexto(projeto.repositorio).replace(/\.git\/?$/, "").replace(/\/$/, "");
+  if (link) {
+    const url = new URL(link);
+    if (url.hostname === "github.com") repositorio = normalizarTexto(url.pathname).replace(/^\//, "").replace(/\.git\/?$/, "").replace(/\/$/, "");
   }
-
-  if (projeto.linkRepositorio) {
-    return `link:${normalizarTexto(
-      projeto.linkRepositorio
-    )}`;
-  }
-
-  return `titulo:${normalizarTexto(
-    projeto.titulo
-  ).replace(/\s+/g, "-")}`;
+  if (repositorio) return `repo:${repositorio}`;
+  if (link) return `link:${link.replace(/\/$/, "")}`;
+  return `titulo:${normalizarTexto(projeto.titulo)}`;
 }
-
-/**
- * Remove duplicações entre projetos do GitHub e do JSON.
- *
- * Os projetos do JSON têm prioridade.
- */
 function removerProjetosDuplicados(projetos) {
-  const projetosUnicos = new Map();
-
-  projetos.forEach((projeto) => {
+  const unicos = new Map();
+  for (const projeto of projetos) {
     const chave = criarChaveProjeto(projeto);
-
-    if (!projetosUnicos.has(chave)) {
-      projetosUnicos.set(chave, projeto);
-      return;
-    }
-
-    const projetoExistente =
-      projetosUnicos.get(chave);
-
-    const projetoAtualEhJson =
-      projeto.origem !== "github";
-
-    const projetoExistenteEhGitHub =
-      projetoExistente.origem === "github";
-
-    if (
-      projetoAtualEhJson &&
-      projetoExistenteEhGitHub
-    ) {
-      projetosUnicos.set(chave, projeto);
-    }
-  });
-
-  return [...projetosUnicos.values()];
+    if (!unicos.has(chave) || (projeto.origem === "json" && unicos.get(chave).origem === "github")) unicos.set(chave, projeto);
+  }
+  return [...unicos.values()];
 }
-
-/**
- * Ordena os projetos:
- * - destaques primeiro;
- * - projetos mais recentes depois;
- * - título como critério final.
- */
 function ordenarProjetos(projetos) {
-  return projetos.sort(
-    (projetoA, projetoB) => {
-      if (
-        projetoA.destaque !==
-        projetoB.destaque
-      ) {
-        return projetoA.destaque ? -1 : 1;
-      }
-
-      if (
-        projetoA.atualizadoEm &&
-        projetoB.atualizadoEm
-      ) {
-        const dataA = new Date(
-          projetoA.atualizadoEm
-        );
-
-        const dataB = new Date(
-          projetoB.atualizadoEm
-        );
-
-        if (
-          dataA.getTime() !==
-          dataB.getTime()
-        ) {
-          return dataB - dataA;
-        }
-      }
-
-      return projetoA.titulo.localeCompare(
-        projetoB.titulo,
-        "pt-BR"
-      );
-    }
-  );
+  return [...projetos].sort((a, b) => Number(b.destaque) - Number(a.destaque) || (Date.parse(b.atualizadoEm) || 0) - (Date.parse(a.atualizadoEm) || 0) || a.titulo.localeCompare(b.titulo, "pt-BR"));
 }
-
-/**
- * Cria o card usando somente as classes CSS existentes.
- */
 function criarCardProjeto(projeto) {
-  const card =
-    document.createElement("div");
-
+  const card = document.createElement("article");
   card.className = "projetos-card";
-
-  const imagem =
-    document.createElement("img");
-
-  imagem.src = projeto.arquivo;
-
-  imagem.alt =
-    `Imagem do projeto ${projeto.titulo}`;
-
-  imagem.className =
-    "projetos-imagem";
-
+  const imagem = document.createElement("img");
+  imagem.className = "projetos-imagem";
+  imagem.alt = `Banner do projeto ${projeto.titulo}`;
   imagem.loading = "lazy";
-
-  imagem.addEventListener(
-    "error",
-    () => {
-      /*
-       * Evita um loop caso a imagem de fallback também
-       * não seja encontrada.
-       */
-      if (imagem.dataset.fallbackAplicado === "true") {
-        return;
-      }
-
-      imagem.dataset.fallbackAplicado = "true";
-
-      imagem.src =
-        imagensCategorias[projeto.categoria] ||
-        "./img/banners/github-projeto.png";
+  imagem.addEventListener("error", () => { imagem.src = imagensCategorias[projeto.categoria]; }, { once: true });
+  imagem.src = urlSegura(projeto.arquivo, true) || imagensCategorias[projeto.categoria];
+  const textos = document.createElement("div");
+  textos.className = "caixa-textos-projetos";
+  const titulo = document.createElement("h3");
+  titulo.className = "info-projetos";
+  titulo.textContent = projeto.titulo;
+  textos.appendChild(titulo);
+  if (projeto.tipoProjeto || projeto.destaque) {
+    const origem = document.createElement("p");
+    origem.className = "projeto-origem";
+    origem.textContent = [tiposProjeto[projeto.tipoProjeto], projeto.destaque ? "Destaque" : ""].filter(Boolean).join(" · ");
+    textos.appendChild(origem);
+  }
+  const descricao = document.createElement("p");
+  descricao.className = "p-projetos";
+  descricao.textContent = projeto.descricao;
+  textos.appendChild(descricao);
+  const tecnologias = selecionarTecnologias(projeto.tecnologias);
+  if (tecnologias.length) {
+    const lista = document.createElement("ul");
+    lista.className = "projeto-tecnologias";
+    lista.setAttribute("aria-label", "Tecnologias e conceitos");
+    for (const tecnologia of tecnologias) {
+      const tag = document.createElement("li");
+      tag.textContent = nomesTecnologias[tecnologia] || tecnologia.replace(/-/g, " ");
+      lista.appendChild(tag);
     }
-  );
-
-  const caixaTextos =
-    document.createElement("div");
-
-  caixaTextos.className =
-    "caixa-textos-projetos";
-
-  const titulo =
-    document.createElement("h3");
-
-  titulo.className =
-    "info-projetos";
-
-  titulo.textContent =
-    projeto.titulo;
-
-  const descricao =
-    document.createElement("p");
-
-  descricao.className =
-    "p-projetos";
-
-  descricao.textContent =
-    projeto.descricao;
-
-  caixaTextos.appendChild(titulo);
-  caixaTextos.appendChild(descricao);
-
-
-  if (projeto.linkRepositorio) {
-    const linkRepositorio =
-      document.createElement("a");
-
-    linkRepositorio.href =
-      projeto.linkRepositorio;
-
-    linkRepositorio.target =
-      "_blank";
-
-    linkRepositorio.rel =
-      "noopener noreferrer";
-
-    linkRepositorio.className =
-      "link-projeto";
-
-    linkRepositorio.textContent =
-      "Ver repositório →";
-
-    caixaTextos.appendChild(
-      linkRepositorio
-    );
+    textos.appendChild(lista);
   }
-
-  if (projeto.linkAplicacao) {
-    const linkAplicacao =
-      document.createElement("a");
-
-    linkAplicacao.href =
-      projeto.linkAplicacao;
-
-    linkAplicacao.target =
-      "_blank";
-
-    linkAplicacao.rel =
-      "noopener noreferrer";
-
-    linkAplicacao.className =
-      "link-projeto";
-
-    linkAplicacao.textContent =
-      projeto.linkRepositorio
-        ? "Ver aplicação →"
-        : "Ver projeto →";
-
-    caixaTextos.appendChild(
-      linkAplicacao
-    );
+  for (const [url, rotulo] of [[projeto.linkRepositorio, "Ver repositório"], [projeto.linkAplicacao, projeto.linkRepositorio ? "Ver aplicação" : "Ver projeto"]]) {
+    if (!urlSegura(url)) continue;
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "link-projeto";
+    link.textContent = rotulo;
+    link.setAttribute("aria-label", `${rotulo}: ${projeto.titulo}`);
+    textos.appendChild(link);
   }
-
-  card.appendChild(imagem);
-  card.appendChild(caixaTextos);
-
+  card.append(imagem, textos);
   return card;
 }
-
-/**
- * Obtém o contêiner de uma categoria.
- */
-function obterContainerCategoria(
-  categoria
-) {
-  const configuracao =
-    categoriasProjetos[categoria];
-
-  if (!configuracao) {
-    return null;
-  }
-
-  const secao =
-    document.getElementById(
-      configuracao.secaoId
-    );
-
-  if (!secao) {
-    console.warn(
-      `Seção não encontrada: ${configuracao.secaoId}`
-    );
-
-    return null;
-  }
-
-  return secao.querySelector(
-    ".projetos-caixa"
-  );
+function obterContainerCategoria(categoria) {
+  return document.getElementById(categoriasProjetos[categoria]?.secaoId)?.querySelector(".projetos-caixa") || null;
 }
-
-/**
- * Limpa os projetos carregados anteriormente.
- */
-function limparContainersProjetos() {
-  Object.values(
-    categoriasProjetos
-  ).forEach((categoria) => {
-    const secao =
-      document.getElementById(
-        categoria.secaoId
-      );
-
-    const container =
-      secao?.querySelector(
-        ".projetos-caixa"
-      );
-
-    if (container) {
-      container.replaceChildren();
-    }
-
-    if (secao) {
-      secao.hidden = false;
-    }
-  });
-}
-
-/**
- * Oculta seções sem projetos.
- */
 function ocultarCategoriasVazias() {
-  Object.values(
-    categoriasProjetos
-  ).forEach((categoria) => {
-    const secao =
-      document.getElementById(
-        categoria.secaoId
-      );
-
-    const container =
-      secao?.querySelector(
-        ".projetos-caixa"
-      );
-
-    if (!secao || !container) {
-      return;
-    }
-
-    secao.hidden =
-      container.children.length === 0;
-  });
+  for (const [categoria, config] of Object.entries(categoriasProjetos)) {
+    const vazio = !obterContainerCategoria(categoria)?.children.length;
+    const secao = document.getElementById(config.secaoId);
+    if (secao) secao.hidden = vazio;
+    document.querySelectorAll(`[href="#${config.secaoId}"]`).forEach(link => { (link.closest(".projetos-card") || link).hidden = vazio; });
+  }
 }
-
-/**
- * Exibe mensagem de erro sem interromper o restante da página.
- */
-function mostrarErroProjetos(
-  mensagem
-) {
-  console.error(mensagem);
-
-  const primeiraCategoria =
-    Object.keys(categoriasProjetos)[0];
-
-  const container =
-    obterContainerCategoria(
-      primeiraCategoria
-    );
-
-  if (!container) {
-    return;
-  }
-
-  const textoErro =
-    document.createElement("p");
-
-  textoErro.className =
-    "p-projetos";
-
-  textoErro.textContent = mensagem;
-
-  container.appendChild(textoErro);
-}
-
-/**
- * Carrega e combina as duas fontes.
- */
-async function carregarProjetos() {
-  limparContainersProjetos();
-
-  const resultados =
-    await Promise.allSettled([
-      buscarRepositoriosGitHub(),
-      buscarProjetosJson(),
-    ]);
-
-  const resultadoGitHub =
-    resultados[0];
-
-  const resultadoJson =
-    resultados[1];
-
-  let projetosGitHub = [];
-  let projetosJson = [];
-
-  if (
-    resultadoGitHub.status ===
-    "fulfilled"
-  ) {
-    projetosGitHub =
-      resultadoGitHub.value
-        .filter((repo) =>
-          !repo.fork &&
-          !repo.archived &&
-          !repo.disabled
-        )
-        .map(
-          converterRepositorioGitHub
-        )
-        .filter(Boolean);
-  } else {
-    console.error(
-      "Não foi possível carregar os repositórios do GitHub:",
-      resultadoGitHub.reason
-    );
-  }
-
-  if (
-    resultadoJson.status ===
-    "fulfilled"
-  ) {
-    projetosJson =
-      resultadoJson.value
-        .map(converterProjetoJson)
-        .filter(Boolean);
-  } else {
-    console.error(
-      "Não foi possível carregar o projetos.json:",
-      resultadoJson.reason
-    );
-  }
-
-  if (
-    projetosGitHub.length === 0 &&
-    projetosJson.length === 0
-  ) {
-    mostrarErroProjetos(
-      "Não foi possível carregar os projetos."
-    );
-
-    ocultarCategoriasVazias();
-    return;
-  }
-
-  /*
-   * O JSON aparece primeiro porque possui prioridade
-   * na remoção de projetos duplicados.
-   */
-  const projetosCombinados = [
-    ...projetosJson,
-    ...projetosGitHub,
-  ];
-
-  const projetosUnicos =
-    removerProjetosDuplicados(
-      projetosCombinados
-    );
-
-  const projetosOrdenados =
-    ordenarProjetos(
-      projetosUnicos
-    );
-
-  projetosOrdenados.forEach(
-    (projeto) => {
-      const container =
-        obterContainerCategoria(
-          projeto.categoria
-        );
-
-      if (!container) {
-        return;
-      }
-
-      const card =
-        criarCardProjeto(projeto);
-
+function renderizarProjetos(projetos) {
+  for (const [categoria, config] of Object.entries(categoriasProjetos)) {
+    const container = obterContainerCategoria(categoria);
+    if (!container) continue;
+    container.replaceChildren();
+    const secao = document.getElementById(config.secaoId);
+    secao.querySelector(".ver-todos-projetos")?.remove();
+    const lista = projetos.filter(projeto => projeto.categoria === categoria);
+    lista.forEach((projeto, indice) => {
+      const card = criarCardProjeto(projeto);
+      card.hidden = indice >= LIMITE_PROJETOS;
       container.appendChild(card);
+    });
+    if (lista.length > LIMITE_PROJETOS) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "ver-todos-projetos";
+      botao.textContent = `Ver todos os projetos (${lista.length})`;
+      botao.setAttribute("aria-expanded", "false");
+      botao.setAttribute("aria-controls", container.id);
+      botao.addEventListener("click", () => {
+        const expandir = botao.getAttribute("aria-expanded") !== "true";
+        [...container.children].forEach((card, indice) => { card.hidden = !expandir && indice >= LIMITE_PROJETOS; });
+        botao.setAttribute("aria-expanded", String(expandir));
+        botao.textContent = expandir ? "Recolher projetos" : `Ver todos os projetos (${lista.length})`;
+      });
+      secao.appendChild(botao);
     }
-  );
-
+  }
   ocultarCategoriasVazias();
-
-  console.info(
-    `${projetosOrdenados.length} projeto(s) carregado(s).`
-  );
 }
+async function carregarProjetos() {
+  const status = document.getElementById("status-projetos");
+  const resultados = await Promise.allSettled([buscarRepositoriosGitHub(), buscarProjetosJson()]);
+  const [github, manual] = resultados;
+  const projetos = ordenarProjetos(removerProjetosDuplicados([
+    ...(manual.status === "fulfilled" ? manual.value.map(converterProjetoJson).filter(Boolean) : []),
+    ...(github.status === "fulfilled" ? github.value.map(converterRepositorioGitHub).filter(Boolean) : []),
+  ]));
+  renderizarProjetos(projetos);
+  const falhas = resultados.filter(resultado => resultado.status === "rejected");
+  if (status) {
+    status.hidden = projetos.length > 0 && falhas.length === 0;
+    status.textContent = !projetos.length ? "Nenhum projeto disponível no momento. Tente novamente mais tarde." : falhas.length ? "Parte dos projetos está indisponível no momento. Os projetos disponíveis são apresentados abaixo." : "";
+  }
+  falhas.forEach(resultado => console.warn("Fonte de projetos indisponível:", resultado.reason.message));
+}
+document.addEventListener("DOMContentLoaded", carregarProjetos);
 
-document.addEventListener(
-  "DOMContentLoaded",
-  carregarProjetos
-);
 // =======================================================
 // LÓGICA DO MENU HAMBÚRGUER (MOBILE)
 // =======================================================

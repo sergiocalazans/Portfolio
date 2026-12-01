@@ -89,12 +89,53 @@
   display: grid; /* Usa o layout de grade. */
   grid-template-columns: repeat(
     auto-fit,
-    minmax(300px, 1fr)
+    minmax(min(100%, 300px), 1fr)
   ); /* Grade responsiva: cria colunas de no mínimo 300px. */
   gap: 2rem; /* Espaçamento entre os cards. */
   max-width: 1200px; /* Largura máxima. */
   margin: 0 auto; /* Centraliza. */
 }
+
+[hidden] { display: none !important; }
+
+.categoria-projetos { scroll-margin-top: 5rem; }
+.projetos-card { min-width: 0; }
+.projeto-tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin-top: 1rem;
+}
+.projeto-tecnologias li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border: 1px solid rgba(160, 174, 255, 0.4);
+  border-radius: 1rem;
+  padding: 0.3rem 0.65rem;
+  background: rgba(80, 118, 241, 0.16);
+  color: var(--claro);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.projeto-origem { font-size: 0.875rem; color: #bdcaff; margin: 0.5rem 0; }
+.ver-todos-projetos {
+  display: block;
+  margin: 2rem auto 0;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid var(--secundaria);
+  border-radius: 8px;
+  background: var(--filtro);
+  color: var(--claro);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.ver-todos-projetos:hover { background: var(--vidro); }
+.ver-todos-projetos:focus-visible, .link-projeto:focus-visible, .link-categoria:focus-visible {
+  outline: 2px solid #bdcaff;
+  outline-offset: 4px;
+}
+#status-projetos { text-align: center; margin: 0 auto 2rem; max-width: 60ch; }
 
 /* Estilo para cada card de projeto. */
 .projetos-card {

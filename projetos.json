@@ -1,54 +1,61 @@
 [
   {
     "id": "jogo-damas",
-    "categoria": "academic",
+    "categoria": "software-development",
     "titulo": "Jogo de Damas",
     "descricao": "Jogo de Damas feito em Java com persistência de objetos, interface gráfica e conceitos avançados de Programação Orientada a Objetos.",
     "linkRepositorio": "https://github.com/Glaucia05/JogoDamasPOO",
     "linkAplicacao": "",
     "arquivo": "./img/banners/jogo-damas.png",
     "tecnologias": [
-      "Java",
-      "Swing",
-      "Programação Orientada a Objetos"
+      "java",
+      "swing",
+      "oop",
+      "game-development",
+      "object-persistence"
     ],
     "repositorio": "Glaucia05/JogoDamasPOO",
-    "origem": "github-compartilhado",
-    "destaque": true
+    "origem": "json",
+    "destaque": true,
+    "tipoProjeto": "academic"
   },
   {
     "id": "karaoke-letter",
-    "categoria": "academic",
+    "categoria": "software-development",
     "titulo": "Karaoke Letter",
     "descricao": "Jogo rítmico de digitação desenvolvido com p5.js e p5.sound.",
     "linkRepositorio": "https://github.com/willian14551/karaoke-letter",
     "linkAplicacao": "",
     "arquivo": "./img/banners/karaoke-letter.png",
     "tecnologias": [
-      "JavaScript",
-      "p5.js",
-      "p5.sound"
+      "javascript",
+      "p5js",
+      "p5-sound",
+      "game-development",
+      "creative-coding"
     ],
     "repositorio": "willian14551/karaoke-letter",
-    "origem": "github-compartilhado",
-    "destaque": false
+    "origem": "json",
+    "destaque": false,
+    "tipoProjeto": "academic"
   },
   {
     "id": "portfolio-estagio-tjpr",
-    "categoria": "profissional",
+    "categoria": "automation",
     "titulo": "Portfólio de Projetos do Estágio",
     "descricao": "Apresentação das atividades, automações e projetos desenvolvidos durante o estágio em Automação e Análise de Dados no TJPR.",
     "linkRepositorio": "",
     "linkAplicacao": "https://canva.link/upj7t6fcyypnv1a",
     "arquivo": "./img/banners/portfolio-projetos-tjpr.png",
     "tecnologias": [
-      "Power Automate",
-      "Office Scripts",
-      "Excel",
-      "Análise de Dados"
+      "power-automate",
+      "office-scripts",
+      "excel",
+      "data-analysis"
     ],
     "repositorio": "",
-    "origem": "externo",
-    "destaque": true
+    "origem": "json",
+    "destaque": true,
+    "tipoProjeto": "professional"
   }
 ]
