@@ -78,6 +78,10 @@ Exemplo real:
 
 Projetos compartilhados são classificados no JSON, sem modificar repositórios de terceiros. O TJPR mantém apenas informações já públicas: não incluir documentos ou dados institucionais confidenciais. Suas tecnologias vêm do cadastro existente; não houve acesso ao código institucional para verificação independente.
 
+## Apresentação visual
+
+Os cards de projetos e tecnologias usam linhas flexíveis centralizadas, inclusive quando a última linha tem poucos itens. A seção de tecnologias utiliza SVGs do [Devicon](https://github.com/devicons/devicon) e do [Simple Icons](https://github.com/simple-icons/simple-icons), carregados pelo jsDelivr. Power Automate, Office Scripts e Excel usam siglas locais; os nomes permanecem visíveis independentemente dos ícones. A foto usa a animação original `flutuar`, com ciclo de cinco segundos, desativada quando o visitante prefere movimento reduzido.
+
 ## Banners
 
 Projetos automáticos buscam `img/banner.png` na branch padrão, por `raw.githubusercontent.com`. Se a imagem falhar, o card troca uma única vez pelo banner local da categoria. Cadastros manuais preservam seus banners personalizados. Caminhos diferenciam maiúsculas e minúsculas no GitHub Pages.
