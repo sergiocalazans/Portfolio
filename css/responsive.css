@@ -164,8 +164,8 @@
   }
 
   .tecnologia-caixa {
-    flex-basis: calc(50% - 0.5rem);
-    max-width: 180px;
+    flex-basis: min(150px, calc(50% - 0.5rem));
+    max-width: 150px;
     padding: 1.5rem 0.5rem;
   }
 

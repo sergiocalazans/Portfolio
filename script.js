@@ -535,6 +535,8 @@ function criarCardProjeto(projeto) {
     urlSegura(projeto.arquivo, true) || imagensCategorias[projeto.categoria];
   const textos = document.createElement("div");
   textos.className = "caixa-textos-projetos";
+  textos.tabIndex = 0;
+  textos.setAttribute("aria-label", `Detalhes do projeto ${projeto.titulo}`);
   const titulo = document.createElement("h3");
   titulo.className = "info-projetos";
   titulo.textContent = projeto.titulo;
