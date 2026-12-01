@@ -38,6 +38,7 @@
   box-shadow: 0 0 20px var(--sombra); /* Adiciona uma sombra brilhante. */
   border-radius: 50%; /* Torna a imagem perfeitamente redonda. */
   border: 4px solid var(--vidro); /* Adiciona uma borda com efeito de vidro. */
+  animation: flutuar 5s ease-in-out infinite;
 }
 
 /* Caixa de texto da seção 'Sobre'. */
@@ -61,16 +62,20 @@
 
 /* Contêiner para os itens de tecnologia. */
 .tecnologias-itens {
-    display: grid; /* Usa o layout de grade. */
-    grid-template-columns: repeat(auto-fit, minmax(130px, max-content)); /* Cria colunas responsivas com largura mínima de 130px. */
-    justify-content: center; /* Centraliza os itens horizontalmente. */
-    gap: 1.5rem; /* Espaçamento entre os itens da grade. */
-    max-width: 1200px; /* Largura máxima da grade. */
-    margin: 0 auto; /* Centraliza a grade. */
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: center; /* Centraliza os itens horizontalmente. */
+  gap: 1.5rem; /* Espaçamento entre os itens da grade. */
+  max-width: 1200px; /* Largura máxima da grade. */
+  margin: 0 auto; /* Centraliza a grade. */
 }
 
 /* Caixa para cada tecnologia individual. */
 .tecnologia-caixa {
+  flex: 0 1 150px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 2rem 1rem; /* Adiciona preenchimento. */
   border-radius: 16px; /* Arredonda as bordas. */
   border: 1px solid var(--vidro); /* Borda com efeito de vidro. */
@@ -86,14 +91,92 @@
 
 /* Contêiner para os cards de projetos. */
 .projetos-caixa {
-  display: grid; /* Usa o layout de grade. */
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(300px, 1fr)
-  ); /* Grade responsiva: cria colunas de no mínimo 300px. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
   gap: 2rem; /* Espaçamento entre os cards. */
   max-width: 1200px; /* Largura máxima. */
   margin: 0 auto; /* Centraliza. */
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.categoria-projetos {
+  scroll-margin-top: 5rem;
+}
+.projetos-card {
+  flex: 1 1 300px;
+  max-width: 380px;
+  min-width: 0;
+}
+
+/* Quatro categorias em duas colunas, com a última linha sempre centralizada. */
+#projetos > .projetos-caixa {
+  max-width: 800px;
+}
+
+.tecnologia-sigla {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(80, 118, 241, 0.2);
+  border: 1px solid var(--vidro);
+  color: var(--claro);
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+.projeto-tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin-top: 1rem;
+}
+.projeto-tecnologias li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border: 1px solid rgba(160, 174, 255, 0.4);
+  border-radius: 1rem;
+  padding: 0.3rem 0.65rem;
+  background: rgba(80, 118, 241, 0.16);
+  color: var(--claro);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.projeto-origem {
+  font-size: 0.875rem;
+  color: #bdcaff;
+  margin: 0.5rem 0;
+}
+.ver-todos-projetos {
+  display: block;
+  margin: 2rem auto 0;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid var(--secundaria);
+  border-radius: 8px;
+  background: var(--filtro);
+  color: var(--claro);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.ver-todos-projetos:hover {
+  background: var(--vidro);
+}
+.ver-todos-projetos:focus-visible,
+.link-projeto:focus-visible,
+.link-categoria:focus-visible {
+  outline: 2px solid #bdcaff;
+  outline-offset: 4px;
+}
+#status-projetos {
+  text-align: center;
+  margin: 0 auto 2rem;
+  max-width: 60ch;
 }
 
 /* Estilo para cada card de projeto. */
@@ -107,7 +190,8 @@
 }
 
 /* Efeito hover para o card de projeto. */
-.projetos-card:hover, .tecnologia-caixa:hover {
+.projetos-card:hover,
+.tecnologia-caixa:hover {
   box-shadow: 0 10px 20px var(--sombra); /* Adiciona uma sombra elevada. */
   transform: translateY(-10px) scale(1.03); /* Move o card para cima e aumenta um pouco seu tamanho. */
 }
@@ -268,11 +352,7 @@
   font-weight: bold;
   border: 1px solid var(--vidro);
   border-radius: 8px;
-  background: linear-gradient(
-    45deg,
-    var(--primaria),
-    var(--secundaria)
-  );
+  background: linear-gradient(45deg, var(--primaria), var(--secundaria));
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;

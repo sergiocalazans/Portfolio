@@ -1,365 +1,135 @@
-# Portfólio Pessoal — Sérgio Calazans
+# Portfólio — Sérgio Calazans
 
-Este repositório contém o meu portfólio pessoal, uma aplicação web moderna e responsiva desenvolvida para apresentar minha trajetória, habilidades técnicas, experiências e principais projetos.
+Portfólio profissional em HTML, CSS e JavaScript, voltado a dados e inteligência artificial, desenvolvimento de software, automação de processos e Internet das Coisas. Mantém a apresentação pessoal, experiências, formação, contato pelo WhatsApp e identidade visual existente.
 
-O site foi construído com foco em organização, desempenho, responsividade e facilidade de manutenção, utilizando HTML, CSS e JavaScript puro, sem a necessidade de frameworks de front-end.
+[Acessar o portfólio no GitHub Pages](https://sergiocalazans.github.io/Portfolio/)
 
-## ▶️ Acesso
+## Categorias
 
-O portfólio está publicado na Vercel e pode ser acessado pelo link abaixo:
+| Ordem | Categoria | Topic | Âncora |
+|---|---|---|---|
+| 1 | Dados e Inteligência Artificial | `data-ai` | `#projetos-dados-ia` |
+| 2 | Desenvolvimento de Software | `software-development` | `#projetos-desenvolvimento-software` |
+| 3 | Automação de Processos | `automation` | `#projetos-automacao-processos` |
+| 4 | Internet das Coisas | `iot` | `#projetos-internet-das-coisas` |
 
-**[➡️ Acessar o Portfólio](https://sergiocalazans.github.io/Portfolio/)**
+A categoria representa a finalidade tecnológica. A origem acadêmica ou profissional é informação complementar, sem seção própria. Cada categoria mostra até seis projetos inicialmente; o botão **Ver todos os projetos** permite expandir e recolher os excedentes. Seções vazias e seus links ficam ocultos.
 
-## ✨ Funcionalidades
+## API e GitHub Topics
 
-O portfólio possui funcionalidades voltadas à apresentação profissional e ao carregamento dinâmico de conteúdo.
+O JavaScript consulta `GET /users/sergiocalazans/repos`, em páginas de 100 itens até receber uma página incompleta. Nenhum token é usado no navegador. São aceitos apenas repositórios públicos, ativos, não arquivados, não desabilitados e que não sejam forks, com `portfolio` e exatamente uma categoria válida.
 
-### 🔄 Integração com o GitHub
+| Grupo | Regras |
+|---|---|
+| Controle | `portfolio` seleciona; `destaque` prioriza. |
+| Categoria | Exatamente um entre `data-ai`, `software-development`, `automation` e `iot`. |
+| Origem | `academic`, `personal`, `professional`, `freelance` ou `research`, somente quando comprovada. |
+| Técnico | Linguagens, bibliotecas, frameworks, plataformas, protocolos e conceitos usados no código. |
 
-Os projetos públicos são carregados automaticamente por meio da API REST do GitHub.
+Respeitar até 20 Topics por repositório, com letras minúsculas, números e hífens, até 50 caracteres. Não inferir tecnologias pela linguagem detectada pelo GitHub ou por simples menção no README. Conferir implementação, dependências e configurações; preservar Topics técnicos válidos mesmo quando não aparecem nos cards.
 
-Para que um repositório seja exibido, ele precisa possuir:
+Os cards mostram até seis tags, normalizadas pelo dicionário de `script.js`. Linguagens de implementação e ferramentas representativas têm prioridade sobre conceitos secundários e HTML/CSS. Controle, categoria e origem não entram nessa lista. `data-analysis` continua sendo um conceito técnico válido.
 
-* o tópico obrigatório `portfolio`;
-* exatamente um tópico correspondente à categoria do projeto.
+Os títulos dos cards vêm do título principal do README de cada repositório, inclusive dos projetos compartilhados cadastrados no JSON. O carregamento lê `README.md` na branch padrão pelo endereço `raw.githubusercontent.com/{proprietário}/{repositório}/HEAD/README.md`, sem consumir a cota da API REST, e reconhece títulos Markdown e HTML. Os títulos ficam em cache local por um dia. Se o arquivo não existir nesse caminho, não tiver título ou a consulta falhar, mantém o título cadastrado ou o nome do repositório. Projetos externos sem repositório, como o material do TJPR, usam o título do JSON.
 
-Os repositórios elegíveis são buscados, processados e inseridos automaticamente em suas respectivas seções.
+A lista de repositórios fica em cache local por 15 minutos. Em caso de falha, incluindo HTTP 403 por limite de requisições, o site pode reutilizar a última lista salva há menos de um dia. Sem cache disponível, os projetos manuais continuam funcionando. O cache é opcional e não exige cookies ou credenciais; quando o navegador bloqueia o armazenamento, o carregamento continua pela rede. A API pública sem autenticação limita as consultas por IP, portanto não coloque tokens no JavaScript para contornar esse limite.
 
-### 📄 Projetos complementares pelo JSON
-
-O arquivo `projetos.json` continua sendo utilizado para projetos que:
-
-* não estão disponíveis no GitHub;
-* pertencem a repositórios compartilhados;
-* possuem repositórios privados;
-* estão hospedados em plataformas externas;
-* precisam de título, descrição, imagem ou links personalizados.
-
-Os projetos cadastrados no JSON têm prioridade sobre os projetos carregados automaticamente, evitando duplicações e permitindo personalizações.
-
-### 🗂️ Categorização de projetos
-
-Os projetos são organizados nas seguintes categorias:
-
-* **Acadêmico**
-* **Análise de Dados**
-* **Automação Web e RPA**
-* **Banco de Dados**
-* **Ciência de Dados**
-* **Desenvolvimento Web**
-* **Profissional**
-
-As categorias que não possuem projetos são ocultadas automaticamente.
-
-### 🖼️ Banners dos repositórios
-
-Os projetos carregados pelo GitHub utilizam automaticamente o banner localizado no próprio repositório:
+Exemplo real auditado: **Curriculum Advisor**, implementado com fatos e regras em SWI-Prolog:
 
 ```text
-img/banner.png
+portfolio data-ai academic destaque prolog swi-prolog symbolic-ai
+logic-programming expert-system knowledge-base
 ```
 
-Quando o banner não é encontrado, o portfólio utiliza uma imagem padrão correspondente à categoria.
+Esse projeto utiliza IA simbólica, sem Machine Learning ou Deep Learning. Brasileirão Analytics utiliza Haskell e a biblioteca padrão, sem Python/Pandas. Multi-Client Server utiliza C++ no ESP32 e sockets Python com TCP/UDP, sem MicroPython no firmware.
 
-### 🎥 Apresentação em vídeo
+### Seleção e ordenação
 
-A seção **Sobre Mim** possui um vídeo incorporado por meio de um `iframe`, permitindo uma apresentação mais dinâmica da minha trajetória, experiências e objetivos profissionais.
+Priorizar aplicação prática, alinhamento profissional, complexidade, documentação e resultados demonstráveis. Coleções de aulas, exercícios isolados, duplicações, projetos incompletos e infraestrutura de redes sem relação com as quatro áreas ficam fora da seleção. Isso não exclui seus repositórios.
 
-### 📱 Design responsivo
+Destaques aparecem primeiro, seguidos pela data de atualização e pelo título. As fontes GitHub e JSON são independentes: se uma falhar, a outra continua disponível. Requisições têm prazo de 15 segundos por página; falhas geram mensagem discreta sem interromper o restante do site.
 
-A interface se adapta a diferentes tamanhos de tela, oferecendo uma boa experiência de navegação em:
+### Migração
 
-* computadores;
-* notebooks;
-* tablets;
-* smartphones.
+`categoriasLegadas` mantém correspondências diretas para `dados`, `data-science`, `data-analysis`, `web-development` e `internet-of-things`, somente na ausência de categoria nova. Categorias novas conflitantes são rejeitadas. `academic`, `profissional` e `database` não têm correspondência genérica: `classificacoesLegadas` contém apenas projetos individualmente auditados. Os mapas não recriam seções antigas e poderão ser removidos após o encerramento da migração.
 
-### 🍔 Menu mobile
+## Projetos externos e compartilhados
 
-Em telas menores, a navegação é transformada em um menu hambúrguer animado e acessível, controlado por JavaScript.
+`projetos.json` contém um array de projetos e também permite personalizar projetos próprios. O registro manual prevalece quando aponta para o mesmo repositório, conciliando caixa, barra final e `.git`. Sem repositório, a comparação usa o título.
 
-### 💬 Integração com WhatsApp
-
-O formulário de contato captura o nome e a mensagem do visitante e abre uma conversa no WhatsApp com o conteúdo preenchido automaticamente.
-
-### ✨ Estilo moderno
-
-O portfólio utiliza recursos visuais como:
-
-* efeito de *glassmorphism*;
-* fundos com gradientes;
-* sombras;
-* bordas translúcidas;
-* animações de entrada;
-* efeitos de hover;
-* transições suaves.
-
-## 🛠️ Tecnologias utilizadas
-
-O projeto foi desenvolvido utilizando tecnologias web fundamentais.
-
-### HTML5
-
-Responsável pela estrutura semântica das páginas e organização das seções.
-
-Principais recursos utilizados:
-
-* elementos semânticos;
-* atributos de acessibilidade;
-* formulários;
-* navegação por âncoras;
-* incorporação de vídeo com `iframe`.
-
-### CSS3
-
-Responsável por toda a identidade visual e responsividade.
-
-Principais recursos utilizados:
-
-* Flexbox;
-* CSS Grid;
-* variáveis CSS;
-* `backdrop-filter`;
-* animações com `@keyframes`;
-* transições;
-* pseudo-elementos;
-* Media Queries;
-* layout responsivo;
-* efeito de *glassmorphism*.
-
-### JavaScript ES6+
-
-Responsável pela interatividade e pelo carregamento dinâmico dos projetos.
-
-Principais recursos utilizados:
-
-* manipulação do DOM;
-* Fetch API;
-* `async/await`;
-* `Promise.allSettled`;
-* integração com a API REST do GitHub;
-* leitura do arquivo `projetos.json`;
-* filtragem por tópicos;
-* categorização automática;
-* remoção de projetos duplicados;
-* tratamento de erros;
-* carregamento e fallback de imagens;
-* Event Listeners;
-* controle do menu mobile;
-* integração com WhatsApp.
-
-### JSON
-
-Utilizado como fonte complementar de dados para projetos externos, privados ou compartilhados.
-
-## 🔗 Regras para projetos do GitHub
-
-Para que um repositório próprio seja exibido automaticamente, ele precisa ser público e possuir o tópico:
-
-```text
-portfolio
-```
-
-Também deve possuir exatamente um tópico de categoria:
-
-```text
-academic
-data-analysis
-automation
-database
-data-science
-web-development
-profissional
-```
-
-Exemplo de tópicos para um projeto de desenvolvimento web:
-
-```text
-portfolio
-web-development
-javascript
-html
-css
-```
-
-Exemplo para um projeto de Ciência de Dados:
-
-```text
-portfolio
-data-science
-python
-pandas
-scikit-learn
-```
-
-O tópico opcional abaixo pode ser utilizado para priorizar o projeto:
-
-```text
-destaque
-```
-
-Projetos com esse tópico são exibidos antes dos demais dentro da categoria.
-
-## 🖼️ Estrutura esperada dos repositórios
-
-Cada repositório exibido automaticamente deve possuir o banner no seguinte caminho:
-
-```text
-nome-do-repositorio/
-├── img/
-│   └── banner.png
-├── README.md
-└── arquivos-do-projeto
-```
-
-O nome do arquivo deve ser exatamente:
-
-```text
-banner.png
-```
-
-O GitHub diferencia letras maiúsculas e minúsculas. Portanto, nomes como `Banner.png` ou `banner.PNG` não serão reconhecidos pelo carregamento automático.
-
-## 📄 Estrutura do `projetos.json`
-
-Projetos externos ou compartilhados podem ser cadastrados no arquivo `projetos.json`.
-
-Exemplo:
+Exemplo real:
 
 ```json
 {
-  "id": "projeto-compartilhado",
-  "categoria": "web-development",
-  "titulo": "Projeto Compartilhado",
-  "descricao": "Aplicação web desenvolvida em equipe.",
-  "linkRepositorio": "https://github.com/organizacao/projeto",
-  "linkAplicacao": "https://projeto.exemplo.com",
-  "arquivo": "./img/banners/projeto.png",
-  "repositorio": "organizacao/projeto",
-  "origem": "github-compartilhado",
+  "id": "jogo-damas",
+  "categoria": "software-development",
+  "titulo": "Jogo de Damas",
+  "descricao": "Jogo de Damas feito em Java com persistência de objetos, interface gráfica e conceitos avançados de Programação Orientada a Objetos.",
+  "linkRepositorio": "https://github.com/Glaucia05/JogoDamasPOO",
+  "linkAplicacao": "",
+  "arquivo": "./img/banners/jogo-damas.png",
+  "tecnologias": ["java", "swing", "oop", "game-development", "object-persistence"],
+  "repositorio": "Glaucia05/JogoDamasPOO",
+  "origem": "json",
+  "tipoProjeto": "academic",
   "destaque": true
 }
 ```
 
-Para projetos sem repositório:
+`origem` indica a fonte (`json` ou `github` no modelo interno); `tipoProjeto` indica o contexto acadêmico, pessoal, profissional, freelancer ou científico. Categoria e título são obrigatórios. Links, tecnologias, banner e `atualizadoEm` são opcionais. Links vazios não geram botões; somente HTTP/HTTPS são aceitos. Textos são inseridos com `textContent`.
 
-```json
-{
-  "id": "projeto-privado",
-  "categoria": "profissional",
-  "titulo": "Automação Interna",
-  "descricao": "Automação desenvolvida para otimizar processos administrativos.",
-  "linkRepositorio": "",
-  "linkAplicacao": "",
-  "arquivo": "./img/banners/automacao-interna.png",
-  "repositorio": "",
-  "origem": "privado",
-  "destaque": false
-}
-```
+Projetos compartilhados são classificados no JSON, sem modificar repositórios de terceiros. O TJPR mantém apenas informações já públicas: não incluir documentos ou dados institucionais confidenciais. Suas tecnologias vêm do cadastro existente; não houve acesso ao código institucional para verificação independente.
 
-## 📂 Estrutura do projeto
+## Apresentação visual
 
-```text
-.
-├── index.html
-├── projetos.json
-├── script.js
-├── styles.css
-├── README.md
-│
-├── css/
-│   ├── animations.css
-│   ├── components.css
-│   ├── navigation.css
-│   ├── responsive.css
-│   └── sections.css
-│
-└── img/
-    ├── banners/
-    └── icons/
-```
+Os cards de projetos e tecnologias usam linhas flexíveis centralizadas, inclusive quando a última linha tem poucos itens. A seção de tecnologias utiliza SVGs do [Devicon](https://github.com/devicons/devicon) e do [Simple Icons](https://github.com/simple-icons/simple-icons), carregados pelo jsDelivr. Power Automate, Office Scripts e Excel usam siglas locais; os nomes permanecem visíveis independentemente dos ícones. A foto usa a animação original `flutuar`, com ciclo de cinco segundos, desativada quando o visitante prefere movimento reduzido.
 
-### Arquivos principais
+## Banners
 
-* **`index.html`**
-  Contém a estrutura principal do portfólio, incluindo navegação, apresentação, tecnologias, categorias de projetos, vídeo e formulário de contato.
+Projetos automáticos buscam `img/banner.png` na branch padrão, por `raw.githubusercontent.com`. Se a imagem falhar, o card troca uma única vez pelo banner local da categoria. Cadastros manuais preservam seus banners personalizados. Caminhos diferenciam maiúsculas e minúsculas no GitHub Pages.
 
-* **`script.js`**
-  Responsável pela integração com a API do GitHub, leitura do JSON, categorização, criação dos cards, remoção de duplicações, carregamento de banners, menu mobile e integração com WhatsApp.
+## Estrutura
 
-* **`projetos.json`**
-  Armazena projetos complementares que não são carregados automaticamente pelo perfil do GitHub.
+| Arquivo | Responsabilidade |
+|---|---|
+| `index.html` | Conteúdo, navegação, quatro categorias e contato. |
+| `script.js` | API, paginação, normalização, validação, cards, limites e menu. |
+| `projetos.json` | Projetos externos, compartilhados e personalizações. |
+| `styles.css`, `css/` | Paleta, layout, componentes, animações e responsividade. |
+| `img/` | Imagens pessoais, banners e ícones. |
+| `docs/auditoria-projetos.json` | Inventário, evidências, Topics anteriores/finais e confirmação remota. |
+| `docs/auditoria-projetos.md` | Decisões e limitações da auditoria. |
+| `scripts/atualizar-topics.py` | Atualização verificável dos Topics com credencial Git local. |
+| `tests/projetos.test.cjs` | Testes de lógica, DOM simulado, arquivos e inventário. |
 
-* **`styles.css`**
-  Arquivo principal responsável por importar os módulos de estilização.
+## Adicionar um projeto
 
-* **`css/navigation.css`**
-  Estilos da barra de navegação e do menu mobile.
+1. Verificar código, dependências, documentação e resultados.
+2. Definir uma categoria e, havendo evidências, a origem.
+3. Em repositório próprio elegível, adicionar `portfolio`, categoria e tags técnicas comprovadas. Usar `destaque` para projetos prioritários.
+4. Preencher descrição e Website no GitHub e disponibilizar `img/banner.png`, se houver banner personalizado.
+5. Para projetos externos, adicionar um objeto ao JSON.
+6. Ampliar o dicionário técnico em `script.js` quando necessário e executar os testes.
 
-* **`css/sections.css`**
-  Estilos das principais seções do portfólio.
-
-* **`css/components.css`**
-  Estilos dos cards, formulários, imagens, links e componentes reutilizáveis.
-
-* **`css/animations.css`**
-  Animações, transições e efeitos visuais.
-
-* **`css/responsive.css`**
-  Media Queries e ajustes de responsividade.
-
-## 🚀 Execução local
-
-Como o projeto utiliza `fetch()` para carregar o `projetos.json`, recomenda-se executá-lo por meio de um servidor local.
-
-### Visual Studio Code com Live Server
-
-1. Abra o projeto no Visual Studio Code.
-2. Instale a extensão **Live Server**.
-3. Clique com o botão direito no arquivo `index.html`.
-4. Selecione **Open with Live Server**.
-
-### Python
-
-Também é possível iniciar um servidor local com Python:
+Para reaplicar alterações remotas pendentes, após autenticar o Git para `github.com`:
 
 ```bash
-python -m http.server 8000
+python scripts/atualizar-topics.py
 ```
 
-Depois, acesse:
+O script lê a lista completa imediatamente antes da substituição. Se os Topics diferirem da auditoria, deixa o item pendente, sem sobrescrever alterações posteriores. Após o PUT, verifica por GET. Tokens não são exibidos nem gravados. A operação limita-se aos Topics de `sergiocalazans`.
 
-```text
-http://localhost:8000
+## Execução e verificação
+
+Requisitos: Python 3 para servidor local; Node.js 18 ou superior para testes. Sem dependências de instalação e sem build.
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+node --check script.js
+node --test tests/projetos.test.cjs
+git diff --check
 ```
 
-Abrir diretamente o arquivo `index.html` pelo explorador de arquivos pode impedir o carregamento do JSON devido às políticas de segurança do navegador.
+Abra [localhost:8000](http://localhost:8000). `file://` pode impedir o carregamento do JSON. Os arquivos estáticos e caminhos relativos são compatíveis com GitHub Pages em `/Portfolio/`.
 
-## 🌐 Publicação
-
-O portfólio está hospedado na Github Pages.
-
-As atualizações enviadas para o repositório podem ser publicadas automaticamente conforme a configuração de integração entre GitHub e o Pages.
-
-## 📌 Manutenção dos projetos
-
-Para adicionar um novo projeto próprio ao portfólio:
-
-1. Crie ou atualize o repositório público no GitHub.
-2. Preencha a descrição do repositório.
-3. Adicione o tópico `portfolio`.
-4. Adicione exatamente um tópico de categoria.
-5. Adicione os tópicos técnicos relevantes.
-6. Crie o arquivo `img/banner.png`.
-7. Preencha o campo **Website** do GitHub quando houver uma aplicação publicada.
-
-Para projetos externos, privados ou compartilhados, adicione um novo objeto ao arquivo `projetos.json`.
-
-## 👨‍💻 Autor
-
-**Sérgio Calazans**
-
-* GitHub: [github.com/sergiocalazans](https://github.com/sergiocalazans)
-* LinkedIn: [linkedin.com/in/sergiocalazans](https://www.linkedin.com/in/sergiocalazans/)
-* Portfólio: [sergiocalazans.github.io/Portfolio/](https://sergiocalazans.github.io/Portfolio/)
+Os testes usam DOM simulado, não comprovam layout visual. Antes de publicar na branch de produção, conferir desktop, tablet e smartphone, foco, console, banners, menu e formulário. O teste de contato verifica somente a URL, sem enviar mensagens.
