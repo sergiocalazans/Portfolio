@@ -1,0 +1,2106 @@
+[
+  {
+    "repositorio": "sergiocalazans/alugames",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html, js/app.js",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/alura-books",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, img/test.md, index.html, styles/test.md",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/alura-midi",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/api-redes-sociais",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "api",
+      "json"
+    ],
+    "topics": [
+      "api",
+      "json"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md",
+    "justificativa": "Fonte estática de JSON para outro projeto; não é uma API back-end implementada.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/arvore-multiway",
+    "categoriaAnterior": [
+      "database"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "algorithms",
+      "b-plus-tree",
+      "data-structures",
+      "database",
+      "java"
+    ],
+    "topics": [
+      "algorithms",
+      "b-plus-tree",
+      "data-structures",
+      "database",
+      "java"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, src/ArvoreBMais.java",
+    "justificativa": "Implementação didática isolada de árvore B+; estruturas de dados já demonstradas no sistema de alimentos.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/barbearia",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: ",
+    "justificativa": "Somente arquivos ZIP de aulas, sem README ou demonstração documentada.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/big-data-mapreduce-hadoop3-student",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "apache-hadoop",
+      "big-data",
+      "java",
+      "mapreduce"
+    ],
+    "topics": [
+      "apache-hadoop",
+      "big-data",
+      "java",
+      "mapreduce"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, src/advanced/customwritable/AverageCombinerWind.java, src/advanced/customwritable/AverageTemperature.java, src/advanced/customwritable/FireAvgCombinerWindWritable.java, src/advanced/customwritable/FireAvgTempWritable.java, src/advanced/customwritable/ForestFire.java, src/advanced/customwritable/ForestFireWritable.java, src/advanced/entropy/BaseQtdWritable.java, src/advanced/entropy/EntropyFASTA.java, src/advanced/entropy/entropy.py, src/basic/CountMonth.java, src/basic/MonthSum.java, src/basic/Teste.java, src/basic/WordCount.java, src/org/apache/hadoop/fs/FileUtil.java",
+    "justificativa": "Fork de curso; não elegível para carregamento automático.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/big-data-mapreduce-pjbl1",
+    "categoriaAnterior": [
+      "dados"
+    ],
+    "categoria": "data-ai",
+    "tipoProjeto": "academic",
+    "destaque": false,
+    "selecionado": true,
+    "anteriores": [
+      "big-data",
+      "dados",
+      "hadoop",
+      "hdfs",
+      "java",
+      "mapreduce",
+      "portfolio"
+    ],
+    "topics": [
+      "portfolio",
+      "data-ai",
+      "academic",
+      "java",
+      "hadoop",
+      "mapreduce",
+      "hdfs",
+      "big-data",
+      "distributed-computing",
+      "data-processing"
+    ],
+    "remover": [
+      "dados"
+    ],
+    "adicionar": [
+      "data-ai",
+      "academic",
+      "distributed-computing",
+      "data-processing"
+    ],
+    "tecnologias": [
+      "java",
+      "hadoop",
+      "mapreduce",
+      "hdfs",
+      "big-data",
+      "distributed-computing",
+      "data-processing"
+    ],
+    "evidencias": "src/basic/BrazilCount.java; src/basic/MinMaxCountryYear.java; output/: Mapper, Reducer e resultados de transações.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "data-ai",
+      "academic",
+      "java",
+      "hadoop",
+      "mapreduce",
+      "hdfs",
+      "big-data",
+      "distributed-computing",
+      "data-processing"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/big-data-pyspark",
+    "categoriaAnterior": [
+      "data-science"
+    ],
+    "categoria": "data-ai",
+    "tipoProjeto": "academic",
+    "destaque": true,
+    "selecionado": true,
+    "anteriores": [
+      "apache-spark",
+      "big-data",
+      "data-science",
+      "portfolio",
+      "pyspark",
+      "python"
+    ],
+    "topics": [
+      "portfolio",
+      "data-ai",
+      "academic",
+      "destaque",
+      "python",
+      "apache-spark",
+      "pyspark",
+      "spark-sql",
+      "big-data",
+      "data-processing"
+    ],
+    "remover": [
+      "data-science"
+    ],
+    "adicionar": [
+      "data-ai",
+      "academic",
+      "destaque",
+      "spark-sql",
+      "data-processing"
+    ],
+    "tecnologias": [
+      "python",
+      "apache-spark",
+      "pyspark",
+      "spark-sql",
+      "big-data",
+      "data-processing"
+    ],
+    "evidencias": "PJBL2_Spark_Big_Data.ipynb: SparkSession, pyspark.sql.functions, agregações de jogadores e clima; README: disciplina Big Data.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "data-ai",
+      "academic",
+      "destaque",
+      "python",
+      "apache-spark",
+      "pyspark",
+      "spark-sql",
+      "big-data",
+      "data-processing"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/brasileirao-analytics",
+    "categoriaAnterior": [
+      "academic"
+    ],
+    "categoria": "data-ai",
+    "tipoProjeto": "academic",
+    "destaque": true,
+    "selecionado": true,
+    "anteriores": [
+      "academic",
+      "haskell",
+      "portfolio",
+      "university-project"
+    ],
+    "topics": [
+      "portfolio",
+      "data-ai",
+      "academic",
+      "destaque",
+      "haskell",
+      "functional-programming",
+      "data-analysis",
+      "sports-analytics"
+    ],
+    "remover": [
+      "university-project"
+    ],
+    "adicionar": [
+      "data-ai",
+      "destaque",
+      "functional-programming",
+      "data-analysis",
+      "sports-analytics"
+    ],
+    "tecnologias": [
+      "haskell",
+      "functional-programming",
+      "data-analysis",
+      "sports-analytics"
+    ],
+    "evidencias": "src/Classificacao.hs; src/Leitura.hs; tests/Testes.hs: cálculo funcional e leitura CSV; README: PjBL PUCPR, somente base.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "data-ai",
+      "academic",
+      "destaque",
+      "haskell",
+      "functional-programming",
+      "data-analysis",
+      "sports-analytics"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/calculadora-web",
+    "categoriaAnterior": [
+      "web-development"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "css3",
+      "html5",
+      "javascript",
+      "portfolio",
+      "web-development"
+    ],
+    "topics": [
+      "css3",
+      "html5",
+      "javascript",
+      "web-development"
+    ],
+    "remover": [
+      "portfolio"
+    ],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html, script.js",
+    "justificativa": "Aplicação introdutória isolada; seleção prioriza sistemas e integrações mais completos.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "css3",
+      "html5",
+      "javascript",
+      "web-development"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/certificard",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "html-css-javascript",
+      "portfolio-website"
+    ],
+    "topics": [
+      "html-css-javascript",
+      "portfolio-website"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: index.html, script.js",
+    "justificativa": "Portfólio anterior introdutório, sobreposição de finalidade.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/conversor-de-moedas-america-latina",
+    "categoriaAnterior": [
+      "web-development"
+    ],
+    "categoria": "software-development",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": true,
+    "anteriores": [
+      "html-css-javascript",
+      "json",
+      "portfolio",
+      "web-development"
+    ],
+    "topics": [
+      "portfolio",
+      "software-development",
+      "javascript",
+      "html",
+      "css",
+      "json",
+      "rest-api"
+    ],
+    "remover": [
+      "html-css-javascript",
+      "web-development"
+    ],
+    "adicionar": [
+      "software-development",
+      "javascript",
+      "html",
+      "css",
+      "rest-api"
+    ],
+    "tecnologias": [
+      "javascript",
+      "html",
+      "css",
+      "json",
+      "rest-api"
+    ],
+    "evidencias": "script.js; index.html: fetch de câmbio, conversão e seleção de países; interface completa documentada.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "software-development",
+      "javascript",
+      "html",
+      "css",
+      "json",
+      "rest-api"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/conversor-temperatura-java",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "java",
+      "poo"
+    ],
+    "topics": [
+      "java",
+      "poo"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: Conversor de Temperatura Java/src/conversor/Conversao.java, Conversor de Temperatura Java/src/conversor/ConversaoTemperatura.java, Conversor de Temperatura Java/src/conversor/Temperatura.java, README.md",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/curriculum-advisor",
+    "categoriaAnterior": [
+      "academic"
+    ],
+    "categoria": "data-ai",
+    "tipoProjeto": "academic",
+    "destaque": true,
+    "selecionado": true,
+    "anteriores": [
+      "academic",
+      "portfolio",
+      "prolog-application",
+      "prolog-implementation",
+      "university-project"
+    ],
+    "topics": [
+      "portfolio",
+      "data-ai",
+      "academic",
+      "destaque",
+      "prolog",
+      "swi-prolog",
+      "symbolic-ai",
+      "logic-programming",
+      "expert-system",
+      "knowledge-base"
+    ],
+    "remover": [
+      "prolog-application",
+      "prolog-implementation",
+      "university-project"
+    ],
+    "adicionar": [
+      "data-ai",
+      "destaque",
+      "prolog",
+      "swi-prolog",
+      "symbolic-ai",
+      "logic-programming",
+      "expert-system",
+      "knowledge-base"
+    ],
+    "tecnologias": [
+      "prolog",
+      "swi-prolog",
+      "symbolic-ai",
+      "logic-programming",
+      "expert-system",
+      "knowledge-base"
+    ],
+    "evidencias": "src/elegibilidade.pl; src/trilhas.pl; tests/consultas_teste.pl: fatos, regras e testes plunit, sem aprendizado.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "data-ai",
+      "academic",
+      "destaque",
+      "prolog",
+      "swi-prolog",
+      "symbolic-ai",
+      "logic-programming",
+      "expert-system",
+      "knowledge-base"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/dashboard-analise-de-dados-js",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "api",
+      "data-visualization",
+      "html-css-javascript"
+    ],
+    "topics": [
+      "api",
+      "data-visualization",
+      "html-css-javascript"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, graficos/RedesFavoritasMundo.js, graficos/common.js, graficos/informacoesGlobais.js, graficos/quantidadeUsuarios.js, graficos/redesSociaisMinhaEscola.js, index.html, minha-escola.html",
+    "justificativa": "Fork de curso; não elegível para carregamento automático.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/dashboard-area-de-dados",
+    "categoriaAnterior": [
+      "data-analysis"
+    ],
+    "categoria": "data-ai",
+    "tipoProjeto": "",
+    "destaque": true,
+    "selecionado": true,
+    "anteriores": [
+      "data-analysis",
+      "pandas",
+      "plotly",
+      "portfolio",
+      "python",
+      "streamlit"
+    ],
+    "topics": [
+      "portfolio",
+      "data-ai",
+      "destaque",
+      "python",
+      "streamlit",
+      "pandas",
+      "plotly",
+      "data-analysis",
+      "data-visualization"
+    ],
+    "remover": [],
+    "adicionar": [
+      "data-ai",
+      "destaque",
+      "data-visualization"
+    ],
+    "tecnologias": [
+      "python",
+      "streamlit",
+      "pandas",
+      "plotly",
+      "data-analysis",
+      "data-visualization"
+    ],
+    "evidencias": "app.py; requirements.txt: filtros Streamlit, groupby Pandas, gráficos Plotly e dados salariais.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "data-ai",
+      "destaque",
+      "python",
+      "streamlit",
+      "pandas",
+      "plotly",
+      "data-analysis",
+      "data-visualization"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/data-food-management-system",
+    "categoriaAnterior": [
+      "academic"
+    ],
+    "categoria": "software-development",
+    "tipoProjeto": "academic",
+    "destaque": false,
+    "selecionado": true,
+    "anteriores": [
+      "academic",
+      "language-c",
+      "portfolio",
+      "structured-data"
+    ],
+    "topics": [
+      "portfolio",
+      "software-development",
+      "academic",
+      "c",
+      "data-structures",
+      "binary-search-tree",
+      "linked-list",
+      "file-handling",
+      "structured-data"
+    ],
+    "remover": [
+      "language-c"
+    ],
+    "adicionar": [
+      "software-development",
+      "c",
+      "data-structures",
+      "binary-search-tree",
+      "linked-list",
+      "file-handling"
+    ],
+    "tecnologias": [
+      "c",
+      "data-structures",
+      "binary-search-tree",
+      "linked-list",
+      "file-handling",
+      "structured-data"
+    ],
+    "evidencias": "alimentos.c; alimentos.h; P1.c; P2.c: CRUD, listas, árvores e persistência binária de alimentos.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "software-development",
+      "academic",
+      "c",
+      "data-structures",
+      "binary-search-tree",
+      "linked-list",
+      "file-handling",
+      "structured-data"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/db-academic-system",
+    "categoriaAnterior": [
+      "database"
+    ],
+    "categoria": "software-development",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": true,
+    "anteriores": [
+      "database",
+      "mysql",
+      "portfolio",
+      "sql"
+    ],
+    "topics": [
+      "portfolio",
+      "software-development",
+      "sql",
+      "mysql",
+      "database-design",
+      "stored-procedures"
+    ],
+    "remover": [
+      "database"
+    ],
+    "adicionar": [
+      "software-development",
+      "database-design",
+      "stored-procedures"
+    ],
+    "tecnologias": [
+      "sql",
+      "mysql",
+      "database-design",
+      "stored-procedures"
+    ],
+    "evidencias": "Preparando_Ambiente.sql; RF06_07.sql: esquema relacional, triggers, procedures, views e dados de exemplo.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "atualizado e verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "software-development",
+      "sql",
+      "mysql",
+      "database-design",
+      "stored-procedures"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/escola-gpt",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: EscolaGPT.ipynb, README.md, artigo.html, chat.html, colaboradores.html, contato.html, index.html, noticias.html",
+    "justificativa": "Protótipo de notebook Gemini e site informativo; integração e execução atuais não demonstradas.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/esp32-iot-mqtt",
+    "categoriaAnterior": [
+      "academic",
+      "internet-of-things"
+    ],
+    "categoria": "iot",
+    "tipoProjeto": "academic",
+    "destaque": true,
+    "selecionado": true,
+    "anteriores": [
+      "academic",
+      "embedded-systems",
+      "esp32",
+      "internet-of-things",
+      "micropython",
+      "mqtt",
+      "portfolio",
+      "python"
+    ],
+    "topics": [
+      "portfolio",
+      "iot",
+      "academic",
+      "destaque",
+      "micropython",
+      "python",
+      "esp32",
+      "mqtt",
+      "sensors",
+      "embedded-systems",
+      "paho-mqtt"
+    ],
+    "remover": [
+      "internet-of-things"
+    ],
+    "adicionar": [
+      "iot",
+      "destaque",
+      "sensors",
+      "paho-mqtt"
+    ],
+    "tecnologias": [
+      "micropython",
+      "python",
+      "esp32",
+      "mqtt",
+      "sensors",
+      "embedded-systems",
+      "paho-mqtt"
+    ],
+    "evidencias": "esp32/esp32_mqtt.py: machine, dht, umqtt; pc/pc_mqtt.py: Paho; README e relatório: reservatório, sensores e atuadores.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "iot",
+      "academic",
+      "destaque",
+      "micropython",
+      "python",
+      "esp32",
+      "mqtt",
+      "sensors",
+      "embedded-systems",
+      "paho-mqtt"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/Estrutura-Dados",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, src/aula1/CriarMatriz.java, src/aula1/Pilha.java, src/aula2/Fila.java, src/aula3/ListaCircular.java, src/aula3/ListaDuplaEncadeada.java, src/aula3/ListaDuplaEncadeadaCircular.java, src/aula3/ListaEncadeada.java, src/aula7/ArvoreBinaria.java, src/aula8/ArvoreAVL.java, src/projeto_codigo_morse/CodigoMorse.java, src/projeto_codigo_morse/README.md, src/tabelaHash/TabelaHash.java, src/tabelaHash/TabelaHashRehash.java",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/exercicios-java",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "java"
+    ],
+    "topics": [
+      "java"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: Exercicios Java/src/exercicios/AlcoolGasolina.java, Exercicios Java/src/exercicios/IMC.java, Exercicios Java/src/exercicios/JoKenPo.java, Exercicios Java/src/exercicios/JogoDado.java, Exercicios Java/src/exercicios/PDV.java, Exercicios Java/src/exercicios/Regra3.java, Exercicios Java/src/exercicios/Tabuada.java, Exercicios Java/src/exercicios/ValorServico.java",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/exercism-solutions",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "coding-exercises",
+      "julia-language",
+      "programming"
+    ],
+    "topics": [
+      "coding-exercises",
+      "julia-language",
+      "programming"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/flashcards-front-end",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, app.js, index.html, perguntas.js",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/flashcards-javascript",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, app.js, index.html",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/frontend-challenge",
+    "categoriaAnterior": [
+      "web-development"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "front-end",
+      "portfolio",
+      "typescript",
+      "web-development"
+    ],
+    "topics": [
+      "front-end",
+      "typescript",
+      "web-development"
+    ],
+    "remover": [
+      "portfolio"
+    ],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: .github/pull_request_template.md, AGENTS.md, ARCHITECTURE.md, CHALLENGE.md, DELIVERY_REPORT.md, README.md, design/DESIGN_SPEC.md, design/FRAME_MAP.md, docs/AUTHENTICATION.md, docs/AUTHENTICATION_INTEGRATION.md, docs/AUTHENTICATION_SESSION_FIX.md, docs/AUTHENTICATION_VALIDATION.md, docs/CART_CHECKOUT.md, docs/CART_CHECKOUT_VALIDATION.md, docs/CATALOG.md, docs/CATALOG_VALIDATION.md, docs/DEPLOYMENT.md, docs/DESIGN_SYSTEM.md, docs/DESIGN_SYSTEM_VALIDATION.md, docs/E2E_AUDIT.md, docs/NFT_DETAILS.md, docs/NFT_DETAILS_VALIDATION.md, docs/PROFILE.md, docs/PR_AUTHENTICATION_INTEGRATION.md, docs/PR_CART_CHECKOUT.md, docs/PR_COLLECTOR_PROFILE.md, docs/",
+    "justificativa": "Fork; não elegível para carregamento automático. Mantidos Topics técnicos, sem alterar código.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "front-end",
+      "typescript",
+      "web-development"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/fundamentos-java",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "java"
+    ],
+    "topics": [
+      "java"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: Curso de Java/src/array/Array.java, Curso de Java/src/array/ArrayL.java, Curso de Java/src/array/ArrayM.java, Curso de Java/src/array/Baralho.java, Curso de Java/src/fundamentos/Fundamentos.java, Curso de Java/src/fundamentos/Hello.java, Curso de Java/src/poo/Camaro.java, Curso de Java/src/poo/Carro.java, Curso de Java/src/poo/Moto.java, Curso de Java/src/poo/Mustang.java, Curso de Java/src/poo/Ninja.java",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/gerador-senha",
+    "categoriaAnterior": [
+      "web-development"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "html-css-javascript",
+      "portfolio",
+      "web-development"
+    ],
+    "topics": [
+      "html-css-javascript",
+      "web-development"
+    ],
+    "remover": [
+      "portfolio"
+    ],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html, main.js",
+    "justificativa": "Aplicação isolada de geração de senhas; menor alinhamento e complexidade frente aos sistemas selecionados.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "html-css-javascript",
+      "web-development"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/Gunga-16",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "config",
+      "github-config"
+    ],
+    "topics": [
+      "config",
+      "github-config"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md",
+    "justificativa": "Configuração/apresentação de perfil.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/intro-javascript",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "javascript"
+    ],
+    "topics": [
+      "javascript"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: 1-meuPrimeiroPrograma.js, README.md",
+    "justificativa": "Fork de curso; não elegível para carregamento automático.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/jogo-tabela-verdade",
+    "categoriaAnterior": [
+      "academic"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "academic",
+      "game",
+      "html-css-javascript",
+      "university-project"
+    ],
+    "topics": [
+      "academic",
+      "game",
+      "html-css-javascript",
+      "university-project"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html, script.js",
+    "justificativa": "Jogo didático isolado de lógica; seleção de jogos prioriza Damas e Karaoke.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/jornal-pomposo",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "ecology",
+      "html-css-javascript",
+      "sustainability",
+      "university-project"
+    ],
+    "topics": [
+      "ecology",
+      "html-css-javascript",
+      "sustainability",
+      "university-project"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, html/redacao.html, html/sobre.html, includes/footer.html, includes/header.html, index.html, scripts/main.js, scripts/redacao-slider.js",
+    "justificativa": "Site educativo introdutório; não acrescenta complexidade técnica aos projetos escolhidos.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/js-consumindo-dados-api",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "api",
+      "html-css-javascript"
+    ],
+    "topics": [
+      "api",
+      "html-css-javascript"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, cadastro-finalizado.html, index.html",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/linkedin-autoconnect-bot",
+    "categoriaAnterior": [
+      "automation"
+    ],
+    "categoria": "automation",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": true,
+    "anteriores": [
+      "automation",
+      "portfolio",
+      "pyautogui-automation",
+      "python"
+    ],
+    "topics": [
+      "portfolio",
+      "automation",
+      "python",
+      "pyautogui",
+      "keyboard",
+      "rpa",
+      "process-automation"
+    ],
+    "remover": [
+      "pyautogui-automation"
+    ],
+    "adicionar": [
+      "pyautogui",
+      "keyboard",
+      "rpa",
+      "process-automation"
+    ],
+    "tecnologias": [
+      "python",
+      "pyautogui",
+      "keyboard",
+      "rpa",
+      "process-automation"
+    ],
+    "evidencias": "app.py; capturar-posicao.py; requirements.txt: automação por imagens, teclado e interrupção; código apenas inspecionado, não executado.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "automation",
+      "python",
+      "pyautogui",
+      "keyboard",
+      "rpa",
+      "process-automation"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/logica-js",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, app.js, img/JS Game.html, img/JS Game_files/app.js, index.html",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/mini-projeto-analise-dados",
+    "categoriaAnterior": [
+      "data-analysis"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "data-analysis",
+      "jupyter-notebook",
+      "matplotlib",
+      "pandas",
+      "python"
+    ],
+    "topics": [
+      "data-analysis",
+      "jupyter-notebook",
+      "matplotlib",
+      "pandas",
+      "python"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: Mini Projeto de Análise de Dados.ipynb, README.md",
+    "justificativa": "Análise financeira em Pandas/Matplotlib válida, mas sobreposta ao pipeline Tech Sales selecionado; mantido fora da seleção.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/mochila-viagem",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/multi-client-server-esp32",
+    "categoriaAnterior": [
+      "academic",
+      "internet-of-things"
+    ],
+    "categoria": "iot",
+    "tipoProjeto": "academic",
+    "destaque": true,
+    "selecionado": true,
+    "anteriores": [
+      "academic",
+      "c-plus-plus",
+      "client-server",
+      "esp32",
+      "internet-of-things",
+      "portfolio",
+      "python"
+    ],
+    "topics": [
+      "portfolio",
+      "iot",
+      "academic",
+      "destaque",
+      "c-plus-plus",
+      "python",
+      "esp32",
+      "tcp",
+      "udp",
+      "socket-programming",
+      "client-server"
+    ],
+    "remover": [
+      "internet-of-things"
+    ],
+    "adicionar": [
+      "iot",
+      "destaque",
+      "tcp",
+      "udp",
+      "socket-programming"
+    ],
+    "tecnologias": [
+      "c-plus-plus",
+      "python",
+      "esp32",
+      "tcp",
+      "udp",
+      "socket-programming",
+      "client-server"
+    ],
+    "evidencias": "esp32/esp32_client/esp32_client.ino: WiFi e display; tcp/ e udp/: sockets Python. Firmware C++, não MicroPython.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "iot",
+      "academic",
+      "destaque",
+      "c-plus-plus",
+      "python",
+      "esp32",
+      "tcp",
+      "udp",
+      "socket-programming",
+      "client-server"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/pbl-0-trends-ia",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: main.py",
+    "justificativa": "CLI introdutório Gemini com generate_content, sem README ou resultados documentados; não selecionado pela documentação insuficiente.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Performance-Sistemas-Ciberfisicos",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, formativas/aprox_pi.py, formativas/arquitetura_basica.py, formativas/condicao_corrida.py, formativas/contador.py, formativas/contador_sem.py, formativas/contpid-proc.py, formativas/coverter_decimal.py, formativas/criacao_processos.py, formativas/localidade.py, formativas/memoria_compartilhada.py, formativas/mutex.py, formativas/pratica_imprimir_x.py, formativas/rendezvous.py, formativas/sinalizacao_basica.py, formativas/vn-basic-singlefile.py, trabalhos/cache.py, trabalhos/precedencia.py",
+    "justificativa": "Exercícios de concorrência e simulação de cache, sem aplicação embarcada integrada selecionada.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/plantinha-pomposa",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "java",
+      "json",
+      "processing",
+      "university-project"
+    ],
+    "topics": [
+      "java",
+      "json",
+      "processing",
+      "university-project"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md",
+    "justificativa": "Quiz Java/Processing acadêmico; seleção de jogos prioriza Damas e Karaoke com implementação e documentação mais completas.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Portfolio",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "html-css-javascript",
+      "json",
+      "portfolio-website"
+    ],
+    "topics": [
+      "html-css-javascript",
+      "json",
+      "portfolio-website"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html, script.js",
+    "justificativa": "O próprio site; não duplicar como card de projeto.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/portfolio-python-fundamentals",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "fundamentals-python",
+      "portfolio"
+    ],
+    "topics": [
+      "fundamentals-python"
+    ],
+    "remover": [
+      "portfolio"
+    ],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: Exercícios Extras/exercicios (1).ipynb, Exercícios Extras/exercicios revisão.ipynb, Exercícios Extras/exercicios_gabarito (1).ipynb, Exercícios Extras/exercicios_gabarito.ipynb, Módulo 10/Exercício de While.ipynb, Módulo 10/While 01.ipynb, Módulo 10/While 02.ipynb, Módulo 11/Exercícios de Tupla - Gabarito.ipynb, Módulo 11/Exercícios de Tupla.ipynb, Módulo 11/Tupla 03-04.ipynb, Módulo 11/Tuplas 01-02.ipynb, Módulo 12/Cartilha - Métodos de Dicionários.ipynb, Módulo 12/Dicionario 01.ipynb, Módulo 12/Dicionario 02.ipynb, Módulo 12/Dicionario 03.ipynb, Módulo 12/Dicionario 04.ipynb, Módulo 12/Dicionario 06-07.ipynb, Módulo 12/Dicionario 08.ipynb, ",
+    "justificativa": "Coleção de exercícios e fundamentos, sem um produto selecionado.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "fundamentals-python"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/portfolio-v2",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: index.html",
+    "justificativa": "Outro portfólio, sobreposição de finalidade ao site atual.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/primeiro-repositorio",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "curso-alura-github",
+      "html"
+    ],
+    "topics": [
+      "curso-alura-github",
+      "html"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: LICENSE.md, README.md, index.html",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Programacao-Funcional",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "haskell"
+    ],
+    "topics": [
+      "haskell"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, aula1/aula1.hs, aula1/exercicios.hs, aula2/aula2.hs, aula3/sistema-bancario.hs",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Programacao-Imperativa",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "c",
+      "fundamentals",
+      "university-project"
+    ],
+    "topics": [
+      "c",
+      "fundamentals",
+      "university-project"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: aula-1/hello.c, aula-13/Exercicios/exercicio_13_2_lista_simples_ordenada.c, aula-13/Exercicios/exercicio_13_2_lista_simples_ordenada_V2.c, aula-13/aplicativo/app.c, aula-14/aplicativo-a/aplicativo_A.c, aula-14/aplicativo-a/matematica_A.c, aula-14/aplicativo-b/aplicativo_B.c, aula-14/aplicativo-b/matematica_B.c, aula-2/bool/tipo_bool.c, aula-2/char/alfabeto.c, aula-2/char/tipo_char.c, aula-2/double/tipo_double.c, aula-2/double/tipo_long_double.c, aula-2/exercicios/ex_bool.c, aula-2/exercicios/ex_char.c, aula-2/exercicios/ex_int.c, aula-2/exercicios/ex_limites.c, aula-2/exercicios/ex_pointer.c, aula-2/exercicios/ex_var.c, aula-2/float/tipo_floa",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Programacao-Web",
+    "categoriaAnterior": [
+      "web-development"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "css",
+      "html",
+      "javascript",
+      "json",
+      "mysql",
+      "php",
+      "sql",
+      "university-project",
+      "web-development"
+    ],
+    "topics": [
+      "css",
+      "html",
+      "javascript",
+      "json",
+      "mysql",
+      "php",
+      "sql",
+      "university-project",
+      "web-development"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, aula-01/README.md, aula-01/index.html, aula-02-1/README.md, aula-02-1/index.html, aula-02-2/README.md, aula-02-2/index.html, aula-03/README.md, aula-03/index.html, aula-03/paginas/cadastro.html, aula-03/paginas/principal.html, aula-04-1/README.md, aula-04-1/index.html, aula-04-2/README.md, aula-04-2/index.html, aula-05-1/README.md, aula-05-1/index.html, aula-05-1/js/script.js, aula-05-2/README.md, aula-05-2/index.html, aula-05-2/js/script.js, aula-05-3/README.md, aula-05-3/index.html, aula-05-3/js/script.js, aula-06/README.md, aula-06/index.html, aula-06/js/index.js, aula-07/README.md, aula-07/index.html, aula-07/js/index.js, aula-",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/python-data-science-numpy",
+    "categoriaAnterior": [
+      "data-science"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "data-science",
+      "jupyter-notebook",
+      "numpy",
+      "portfolio",
+      "python"
+    ],
+    "topics": [
+      "data-science",
+      "jupyter-notebook",
+      "numpy",
+      "python"
+    ],
+    "remover": [
+      "portfolio"
+    ],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: Exercícios/numpy_03_exercicios.ipynb, Exercícios/numpy_03_exercicios_solucao.ipynb, Exercícios/numpy_06_exercicios_parte_01.ipynb, Exercícios/numpy_06_exercicios_parte_01_solucao.ipynb, Exercícios/numpy_07_exercicios_parte_02.ipynb, Exercícios/numpy_07_exercicios_parte_02_solucao.ipynb, Exercícios/numpy_10_exercicios_parte_01.ipynb, Exercícios/numpy_10_exercicios_parte_01_solucao.ipynb, Exercícios/numpy_11_exercicios_parte_02.ipynb, Exercícios/numpy_11_exercicios_parte_02_solucao.ipynb, Python_Data_Science_Numpy.ipynb, README.md, numpy_00_arrays_vs_listas.ipynb, numpy_01_arrays.ipynb, numpy_02_funcoes_basicas.ipynb, numpy_04_random_estatistic",
+    "justificativa": "Caderno de curso e exercícios de NumPy; preservar tags técnicas, retirar seleção.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "data-science",
+      "jupyter-notebook",
+      "numpy",
+      "python"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/python-data-science-pandas",
+    "categoriaAnterior": [
+      "data-science"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "data-science",
+      "jupyter-notebook",
+      "pandas-python",
+      "portfolio",
+      "python"
+    ],
+    "topics": [
+      "data-science",
+      "jupyter-notebook",
+      "pandas-python",
+      "python"
+    ],
+    "remover": [
+      "portfolio"
+    ],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: Pandas 01-02-03.ipynb, Pandas 04.ipynb, Pandas 05.ipynb, Pandas 06 (Analises e visualizacoes de dados no pandas partes 1 e 2).ipynb, Pandas 07.ipynb, Pandas 08.ipynb, Pandas 09.ipynb, Pandas 10.ipynb, Pandas 11.ipynb, README.md",
+    "justificativa": "Coleção de aulas de Pandas; análises consolidadas já representadas por Tech Sales Analytics.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "data-science",
+      "jupyter-notebook",
+      "pandas-python",
+      "python"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/python-ia",
+    "categoriaAnterior": [
+      "data-science"
+    ],
+    "categoria": "data-ai",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": true,
+    "anteriores": [
+      "data-science",
+      "machine-learning",
+      "portfolio",
+      "python",
+      "scikit-learn"
+    ],
+    "topics": [
+      "portfolio",
+      "data-ai",
+      "python",
+      "pandas",
+      "scikit-learn",
+      "machine-learning"
+    ],
+    "remover": [
+      "data-science"
+    ],
+    "adicionar": [
+      "data-ai",
+      "pandas"
+    ],
+    "tecnologias": [
+      "python",
+      "pandas",
+      "scikit-learn",
+      "machine-learning"
+    ],
+    "evidencias": "projeto.ipynb: train_test_split, RandomForestClassifier, KNeighborsClassifier e avaliação de previsões.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "data-ai",
+      "python",
+      "pandas",
+      "scikit-learn",
+      "machine-learning"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/python-web-automation",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, aulas/Selecionando Elementos Selenium.ipynb, projeto.ipynb",
+    "justificativa": "Notebook introdutório Selenium dependente de página local ausente; README sem instruções.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Raciocinio-Algoritmico",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "python",
+      "university-project"
+    ],
+    "topics": [
+      "python",
+      "university-project"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: Aulas/1 e 2/Exercícios/Cálculo Fahrenheit.py, Aulas/1 e 2/Exercícios/Cálculo Idade Meses.py, Aulas/1 e 2/Exercícios/Cálculo Preço por Kg.py, Aulas/1 e 2/Exercícios/IMC.py, Aulas/1 e 2/Exercícios/Locadora de Carros.py, Aulas/1 e 2/Exercícios/Médias de Notas.py, Aulas/1 e 2/aula-1.ipynb, Aulas/1 e 2/hello.py, Aulas/3/Exercícios/aprovacao.py, Aulas/3/Exercícios/horario-funcionamento.py, Aulas/3/Exercícios/media-notas.py, Aulas/3/Exercícios/numeros-ordenados.py, Aulas/3/Exercícios/peso-boxeador.py, Aulas/3/aula-3.ipynb, Aulas/4/Exercícios/boxeador.py, Aulas/4/Exercícios/lacoRepeticao.py, Aulas/4/Exercícios/mediaRepeticao.py, Aulas/4/aula-4.ipynb,",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/react-app-organo",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "alura",
+      "html-css-javascript",
+      "reactjs"
+    ],
+    "topics": [
+      "alura",
+      "html-css-javascript",
+      "reactjs"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, public/index.html, src/App.js, src/componentes/Banner/Banner.js, src/componentes/Banner/index.js, src/componentes/Botao/index.js, src/componentes/CampoTexto/index.js, src/componentes/Colaborador/index.js, src/componentes/Formulario/index.js, src/componentes/ListaSuspensa/index.js, src/componentes/Time/index.js, src/index.js",
+    "justificativa": "Fork de curso; não elegível para carregamento automático.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Redes-Convergentes",
+    "categoriaAnterior": [
+      "academic"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "academic",
+      "redes-de-computadores"
+    ],
+    "topics": [
+      "academic",
+      "redes-de-computadores"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md",
+    "justificativa": "Laboratórios e arquivos Packet Tracer de redes, fora do foco solicitado.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Robotica",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: Arco_Iris/Arco_Iris.ino, Carrinho_Codigo_Aleatorio/Carrinho_Codigo_Aleatorio.ino, Carrinho_Codigo_Constante/Carrinho_Codigo_Constante.ino, Chassi_2wd/Chassi_2wd.ino, Fechadura_Eletronica/Fechadura_Eletronica.ino, LED_RGB/LED_RGB.ino, Matriz_LED_8x8/Matriz_LED_8x8.ino, README.md, Robo_Seguidor_de_Linha_Ponte_H/Aula_33_-_Robo_Seguidor_de_Linha_Ponte_H.ino, Robo_Sumo_Ponte_H/Robo_Sumo_Ponte_H.ino, Semaforo_Inteligente_com_IR/Semaforo_Inteligente_com_IR.ino, Sensor_Umidade_Solo/Sensor_Umidade_Solo.ino, Sensor_de_Chuva/Sensor_de_Chuva.ino, Sensor_de_Distancia/Aula_34_-_Sensor_de_Distancia.ino, Sensor_de_Estacionamento/Aula_35_-_Sensor_de_Estaciona",
+    "justificativa": "Coleção de atividades e sketches escolares; faltam documentação e resultados de uma aplicação consolidada.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/robotron-2000",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html, robotron-img/readme.md",
+    "justificativa": "Fork de curso; não elegível para carregamento automático.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Seguranca-da-Informacao",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, assinatura-digital-openssl/exercicio2/exercicio2.md, formativas/aes_chacha.py, formativas/avaliacao_tempo_ecc.py, formativas/avaliacao_tempo_rsa.py, formativas/base_64.py, formativas/bases_numericas.py, formativas/codecs.py, formativas/cripto.py, formativas/cripto_xor.py, formativas/rc4_stream_cipher.py, formativas/tamanho_palavra.py, formativas/tempo_chave.py, formativas/texto_binario.py, formativas/vulnerabilidades_xor.py, index.md, somativa1a/comparaRC4AES.py, somativa1a/somativa1A.py, somativa1b/Alice.py, somativa1b/Bob.py, somativa1b/ECCcripto.py, somativa1c/AESLib.py, somativa1c/Alice.py, somativa1c/Bob.py, somativa1c/RSALib.",
+    "justificativa": "Coleção de criptografia e redes. IDS usa regras e limiares em meuIDS.py, sem Machine Learning; não selecionado.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/sergiocalazans",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "config",
+      "github-config"
+    ],
+    "topics": [
+      "config",
+      "github-config"
+    ],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md",
+    "justificativa": "Configuração/apresentação de perfil.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/Sistema-X",
+    "categoriaAnterior": [
+      "academic"
+    ],
+    "categoria": "software-development",
+    "tipoProjeto": "academic",
+    "destaque": true,
+    "selecionado": true,
+    "anteriores": [
+      "academic",
+      "bootstrap",
+      "css3",
+      "docker",
+      "flask",
+      "html5",
+      "javascript",
+      "openpyxl",
+      "pandas",
+      "plotly",
+      "portfolio",
+      "python",
+      "railway-app",
+      "sqlalchemy"
+    ],
+    "topics": [
+      "portfolio",
+      "software-development",
+      "academic",
+      "destaque",
+      "python",
+      "flask",
+      "mysql",
+      "sqlalchemy",
+      "docker",
+      "javascript",
+      "html",
+      "css",
+      "pandas",
+      "plotly",
+      "openpyxl",
+      "reportlab",
+      "pymysql",
+      "gunicorn"
+    ],
+    "remover": [
+      "bootstrap",
+      "css3",
+      "html5",
+      "railway-app"
+    ],
+    "adicionar": [
+      "software-development",
+      "destaque",
+      "mysql",
+      "html",
+      "css",
+      "reportlab",
+      "pymysql",
+      "gunicorn"
+    ],
+    "tecnologias": [
+      "python",
+      "flask",
+      "mysql",
+      "sqlalchemy",
+      "docker",
+      "javascript",
+      "html",
+      "css",
+      "pandas",
+      "plotly",
+      "openpyxl",
+      "reportlab",
+      "pymysql",
+      "gunicorn"
+    ],
+    "evidencias": "app/models.py; app/services/; config.py; docker-compose.yml; requirements.txt: aplicação Flask/MySQL e relatórios; Bootstrap ausente nos templates atuais.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "software-development",
+      "academic",
+      "destaque",
+      "python",
+      "flask",
+      "mysql",
+      "sqlalchemy",
+      "docker",
+      "javascript",
+      "html",
+      "css",
+      "pandas",
+      "plotly",
+      "openpyxl",
+      "reportlab",
+      "pymysql",
+      "gunicorn"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/Sistemas-Operacionais-Ciberfisicos",
+    "categoriaAnterior": [
+      "internet-of-things"
+    ],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [
+      "contiki",
+      "freertos",
+      "internet-of-things",
+      "operating-system",
+      "portfolio",
+      "rtos"
+    ],
+    "topics": [
+      "contiki",
+      "freertos",
+      "internet-of-things",
+      "operating-system",
+      "rtos"
+    ],
+    "remover": [
+      "portfolio"
+    ],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, aula-1/calculadora.c, contiki-os/hello-world/hello-world.c, contiki-os/socps/README.md, contiki-os/socps/socps.c, contiki-os/socps1/README.md, contiki-os/socps1/socps.c, contiki-os/socps10/README.md, contiki-os/socps10/socps.c, contiki-os/socps11/README.md, contiki-os/socps11/socps.c, contiki-os/socps12/README.md, contiki-os/socps12/socps.c, contiki-os/socps13/README.md, contiki-os/socps13/socps.c, contiki-os/socps14/README.md, contiki-os/socps14/socps.c, contiki-os/socps15/README.md, contiki-os/socps15/socps.c, contiki-os/socps16/README.md, contiki-os/socps16/socps.c, contiki-os/socps2/README.md, contiki-os/socps2/socps.c, contiki",
+    "justificativa": "Coleção de aulas C, FreeRTOS e exemplos hello-world Contiki; não há aplicação integrada selecionada que justifique ocupar IoT.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "contiki",
+      "freertos",
+      "internet-of-things",
+      "operating-system",
+      "rtos"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/site-escola",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/sorteador-numeros",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, app.js, index.html",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/spotify",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: html/signup-page.html, index.html, script.js",
+    "justificativa": "Clone visual HTML/CSS/JavaScript e JSON, sem PHP/MySQL, sem README; não selecionado pela documentação insuficiente.",
+    "statusRemoto": "sem alterações"
+  },
+  {
+    "repositorio": "sergiocalazans/tabela-periodica",
+    "categoriaAnterior": [
+      "web-development"
+    ],
+    "categoria": "software-development",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": true,
+    "anteriores": [
+      "apis",
+      "css-grid",
+      "css3",
+      "html5",
+      "javascript",
+      "web-development"
+    ],
+    "topics": [
+      "portfolio",
+      "software-development",
+      "javascript",
+      "html",
+      "css",
+      "json",
+      "css-grid",
+      "rest-api"
+    ],
+    "remover": [
+      "apis",
+      "css3",
+      "html5",
+      "web-development"
+    ],
+    "adicionar": [
+      "portfolio",
+      "software-development",
+      "html",
+      "css",
+      "json",
+      "rest-api"
+    ],
+    "tecnologias": [
+      "javascript",
+      "html",
+      "css",
+      "json",
+      "css-grid",
+      "rest-api"
+    ],
+    "evidencias": "script.js; styles.css: fetch de elementos, painel de detalhes e posicionamento por CSS Grid.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "software-development",
+      "javascript",
+      "html",
+      "css",
+      "json",
+      "css-grid",
+      "rest-api"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/tech-sales-analytics",
+    "categoriaAnterior": [
+      "data-analysis"
+    ],
+    "categoria": "data-ai",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": true,
+    "anteriores": [
+      "data-analysis",
+      "etl",
+      "numpy",
+      "pandas",
+      "portfolio",
+      "python"
+    ],
+    "topics": [
+      "portfolio",
+      "data-ai",
+      "python",
+      "pandas",
+      "numpy",
+      "etl",
+      "data-analysis"
+    ],
+    "remover": [],
+    "adicionar": [
+      "data-ai"
+    ],
+    "tecnologias": [
+      "python",
+      "pandas",
+      "numpy",
+      "etl",
+      "data-analysis"
+    ],
+    "evidencias": "analise.ipynb: leitura CSV/Excel, merges, groupby e metas por loja. Não é Deep Learning.",
+    "justificativa": "Selecionado: aplicação concreta, implementação e documentação verificadas.",
+    "statusRemoto": "verificado",
+    "topicsVerificados": [
+      "portfolio",
+      "data-ai",
+      "python",
+      "pandas",
+      "numpy",
+      "etl",
+      "data-analysis"
+    ]
+  },
+  {
+    "repositorio": "sergiocalazans/voce-decide",
+    "categoriaAnterior": [],
+    "categoria": "",
+    "tipoProjeto": "",
+    "destaque": false,
+    "selecionado": false,
+    "anteriores": [],
+    "topics": [],
+    "remover": [],
+    "adicionar": [],
+    "tecnologias": [],
+    "evidencias": "Estrutura e documentação: README.md, index.html, script.js",
+    "justificativa": "Atividades, exercícios ou página introdutória; menor relevância que os projetos selecionados.",
+    "statusRemoto": "sem alterações"
+  }
+]
