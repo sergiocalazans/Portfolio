@@ -418,6 +418,43 @@ function renderizarProjetos(projetos) {
   }
   ocultarCategoriasVazias();
 }
+function extrairTituloReadme(conteudo) {
+  const texto = String(conteudo).replace(/^\s*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\s*\1\s*$/gm, "");
+  const titulo = texto.match(/^ {0,3}#\s+(.+?)(?:\s+#+)?\s*$/m)
+    || texto.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)
+    || texto.match(/^([^\n]+)\n {0,3}={3,}\s*$/m);
+  if (!titulo) return "";
+  return titulo[1]
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]*>/g, "")
+    .replace(/[*_`]/g, "")
+    .replace(/&(?:amp|lt|gt|quot|apos|nbsp);/g, entidade => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'", "&nbsp;": " " })[entidade])
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function atualizarTitulosReadme(projetos) {
+  await Promise.all(projetos.map(async projeto => {
+    if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(projeto.repositorio)) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const resposta = await fetch(`https://api.github.com/repos/${projeto.repositorio}/readme`, {
+        headers: { Accept: "application/vnd.github.raw+json" },
+        signal: controller.signal,
+      });
+      if (!resposta.ok) return;
+      const titulo = extrairTituloReadme(await resposta.text());
+      if (titulo) projeto.titulo = titulo;
+    } catch {
+      // README ausente, limite da API ou rede indisponível: manter o título disponível.
+    } finally {
+      clearTimeout(timeout);
+    }
+  }));
+}
+
 async function carregarProjetos() {
   const status = document.getElementById("status-projetos");
   const resultados = await Promise.allSettled([buscarRepositoriosGitHub(), buscarProjetosJson()]);
@@ -426,7 +463,8 @@ async function carregarProjetos() {
     ...(manual.status === "fulfilled" ? manual.value.map(converterProjetoJson).filter(Boolean) : []),
     ...(github.status === "fulfilled" ? github.value.map(converterRepositorioGitHub).filter(Boolean) : []),
   ]));
-  renderizarProjetos(projetos);
+  await atualizarTitulosReadme(projetos);
+  renderizarProjetos(ordenarProjetos(projetos));
   const falhas = resultados.filter(resultado => resultado.status === "rejected");
   if (status) {
     status.hidden = projetos.length > 0 && falhas.length === 0;

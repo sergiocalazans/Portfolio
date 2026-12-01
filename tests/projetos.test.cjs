@@ -34,6 +34,25 @@ function setup(fetch = async () => ({ ok: true, json: async () => [] })) {
 }
 const repo = (extra = {}) => ({ id: 1, name: 'Projeto', full_name: 'sergiocalazans/projeto', html_url: 'https://github.com/sergiocalazans/projeto', topics: ['portfolio', 'data-ai', 'python', 'pandas', 'academic'], ...extra });
 const plain = value => JSON.parse(JSON.stringify(value));
+
+test('títulos vêm do H1 do README, sem formatação ou HTML executável', () => {
+  const { ctx } = setup();
+  assert.equal(ctx.extrairTituloReadme('# Brasileirão Analytics\n\n## Sobre'), 'Brasileirão Analytics');
+  assert.equal(ctx.extrairTituloReadme('# 🎤 **Karaoke Letter**'), '🎤 Karaoke Letter');
+  assert.equal(ctx.extrairTituloReadme('<h1 align="center">Dados &amp; IA</h1>'), 'Dados & IA');
+  assert.equal(ctx.extrairTituloReadme('Meu projeto\n=========='), 'Meu projeto');
+  assert.equal(ctx.extrairTituloReadme('```md\n# Exemplo\n```\n# Título real'), 'Título real');
+  assert.equal(ctx.extrairTituloReadme('## Sem título principal'), '');
+});
+test('README atualiza títulos automáticos e manuais, mantendo fallback em falhas', async () => {
+  const { ctx } = setup(async url => {
+    if (url.includes('/falha/')) throw new Error('Rede indisponível');
+    return {ok:true, text:async()=> '# Nome no README'};
+  });
+  const projetos = [{repositorio:'dono/automatico',titulo:'slug',origem:'github'}, {repositorio:'dono/manual',titulo:'Cadastro',origem:'json'}, {repositorio:'falha/repo',titulo:'Fallback'}, {repositorio:'',titulo:'Externo'}];
+  await ctx.atualizarTitulosReadme(projetos);
+  assert.deepEqual(projetos.map(p=>p.titulo), ['Nome no README','Nome no README','Fallback','Externo']);
+});
 test('somente quatro categorias, na ordem solicitada', () => {
   assert.deepEqual(plain(setup().run('Object.keys(categoriasProjetos)')), ['data-ai', 'software-development', 'automation', 'iot']);
 });
