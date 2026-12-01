@@ -46,10 +46,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .foto-perfil {
-    animation: none;
-  }
+.foto-perfil {
+  display: block;
+  animation: flutuar 5s ease-in-out infinite;
 }
 
 /* Definição da animação de fade-in e subida. */
